@@ -1,7 +1,10 @@
 node_modules/
 dist/
+dist-infinityfree/
 .env
 .env.*
 *.local
 .DS_Store
 coverage/
+Lesson 14 - Software Engineering - TSIS 01.pdf
+submission/*.html

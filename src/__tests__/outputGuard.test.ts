@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FactMatch } from '../types/biography';
 import {
   buildDeterministicFallback,
+  countSentences,
   MAX_ANSWER_LENGTH,
   validateAssistantOutput,
 } from '../utils/outputGuard';
@@ -21,10 +22,9 @@ const SAMPLE_MATCHES: FactMatch[] = [
   },
 ];
 
-describe('outputGuard contract & fallback (F3, F4, AC-07)', () => {
+describe('outputGuard contract & multilingual fallback (F3, F4, AC-07)', () => {
   it('rejects empty advisory drafts', () => {
-    const res = validateAssistantOutput('   ', SAMPLE_MATCHES);
-    expect(res.ok).toBe(false);
+    expect(validateAssistantOutput('   ', SAMPLE_MATCHES).ok).toBe(false);
   });
 
   it('rejects drafts exceeding MAX_ANSWER_LENGTH (320 chars)', () => {
@@ -35,16 +35,19 @@ describe('outputGuard contract & fallback (F3, F4, AC-07)', () => {
     expect(res.notes.some((n) => n.includes('320'))).toBe(true);
   });
 
-  it('rejects drafts exceeding 3 sentences', () => {
-    const fourSentences = 'One fact. Two facts. Three facts. Four facts.';
-    const res = validateAssistantOutput(fourSentences, SAMPLE_MATCHES);
-    expect(res.ok).toBe(false);
-    expect(res.notes.some((n) => n.includes('3 sentences'))).toBe(true);
+  it('rejects drafts exceeding 3 sentences in English or Japanese', () => {
+    const fourEn = 'One fact. Two facts. Three facts. Four facts.';
+    expect(validateAssistantOutput(fourEn, SAMPLE_MATCHES).ok).toBe(false);
+
+    const fourJa = '一つ目です。二つ目です。三つ目です。四つ目です。';
+    expect(countSentences(fourJa)).toBe(4);
+    expect(validateAssistantOutput(fourJa, SAMPLE_MATCHES).ok).toBe(false);
   });
 
   it('rejects HTML markup and ungrounded entity claims when matches are empty', () => {
     expect(validateAssistantOutput('Hello <b>world</b>.', SAMPLE_MATCHES).ok).toBe(false);
     expect(validateAssistantOutput('Bekzat studies at KBTU.', []).ok).toBe(false);
+    expect(validateAssistantOutput('Бекзат ҚБТУ-да оқиды.', []).ok).toBe(false);
   });
 
   it('buildDeterministicFallback cites only top match and safely truncates long snippets', () => {
@@ -57,9 +60,15 @@ describe('outputGuard contract & fallback (F3, F4, AC-07)', () => {
       },
       ...SAMPLE_MATCHES,
     ];
-    const fallback = buildDeterministicFallback(longMatch, 'Simulated error');
+    const fallback = buildDeterministicFallback(longMatch, 'Simulated error', 'en');
     expect(fallback.isFallback).toBe(true);
     expect(fallback.answer.length).toBeLessThanOrEqual(MAX_ANSWER_LENGTH);
     expect(fallback.citedFactIds).toEqual(['ms-long']);
+  });
+
+  it('returns localized out-of-scope fallback messages for kk, ru, and ja', () => {
+    expect(buildDeterministicFallback([], 'Timeout', 'kk').answer).toContain('өмірбаянында');
+    expect(buildDeterministicFallback([], 'Timeout', 'ru').answer).toContain('биографии');
+    expect(buildDeterministicFallback([], 'Timeout', 'ja').answer).toContain('経歴データ');
   });
 });

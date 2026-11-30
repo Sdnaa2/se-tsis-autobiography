@@ -1,4 +1,6 @@
 import { BIOGRAPHY_DATA } from '../data/biography';
+import { UI_TRANSLATIONS } from '../i18n/translations';
+import { Locale } from '../i18n/types';
 import {
   BiographyDataset,
   FactMatch,
@@ -16,6 +18,7 @@ function runMockAdvisoryAdapter(
   _sanitizedQuestion: string,
   matches: readonly FactMatch[],
   mode: SimulationMode,
+  locale: Locale,
 ): { ok: true; draft: string } | { ok: false; reason: string } {
   if (mode === 'timeout') {
     return { ok: false, reason: 'Advisory adapter timed out after 1500ms.' };
@@ -36,8 +39,7 @@ function runMockAdvisoryAdapter(
   if (matches.length === 0) {
     return {
       ok: true,
-      draft:
-        'That topic is not in Bekzat’s verified biography. Try asking about his hometown, education, technical coursework, or personal interests.',
+      draft: UI_TRANSLATIONS[locale].outOfScopeAdvisory,
     };
   }
 
@@ -51,12 +53,13 @@ function runMockAdvisoryAdapter(
 export function askAboutBekzat(
   rawQuestion: string,
   mode: SimulationMode = 'normal',
+  locale: Locale = 'en',
   dataset: BiographyDataset = BIOGRAPHY_DATA,
 ): QAResponse {
-  const inputCheck = validateQuestionInput(rawQuestion);
+  const inputCheck = validateQuestionInput(rawQuestion, locale);
   if (!inputCheck.ok) {
     return {
-      answer: inputCheck.message ?? 'Invalid question input.',
+      answer: inputCheck.message ?? UI_TRANSLATIONS[locale].errEmptyInput,
       source: 'INPUT_REJECTED',
       isFallback: false,
       citedFactIds: [],
@@ -65,15 +68,21 @@ export function askAboutBekzat(
     };
   }
 
-  const matches = retrieveRelevantFacts(inputCheck.sanitizedQuestion, dataset, 2);
+  const matches = retrieveRelevantFacts(
+    inputCheck.sanitizedQuestion,
+    dataset,
+    2,
+    locale,
+  );
   const adapterResult = runMockAdvisoryAdapter(
     inputCheck.sanitizedQuestion,
     matches,
     mode,
+    locale,
   );
 
   if (!adapterResult.ok) {
-    return buildDeterministicFallback(matches, adapterResult.reason);
+    return buildDeterministicFallback(matches, adapterResult.reason, locale);
   }
 
   const outputCheck = validateAssistantOutput(adapterResult.draft, matches);
@@ -81,6 +90,7 @@ export function askAboutBekzat(
     return buildDeterministicFallback(
       matches,
       outputCheck.notes.join(' '),
+      locale,
     );
   }
 
@@ -92,6 +102,6 @@ export function askAboutBekzat(
     isFallback: false,
     citedFactIds,
     rejectionCode: null,
-    validationNotes: ['Output contract verified (<=320 chars, <=3 sentences, grounded).'],
+    validationNotes: [UI_TRANSLATIONS[locale].outputVerifiedNote],
   };
 }

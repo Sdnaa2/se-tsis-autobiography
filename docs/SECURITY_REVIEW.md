@@ -1,7 +1,7 @@
-# Read-Only Agentic Code Review & Security Audit (Weeks 11–12)
+# Agentic Code Review & Security Audit (Tasks #06–#07, Slides 29–31)
 
-**Project:** Personal Autobiography Website (`se-tsis-autobiography`)  
-**Scope:** Static SAST/SCA checks, trust-boundary inspection, prompt-injection defense, accessibility audit, documentation traceability, and Level D verification.
+**Project:** 4-Language Personal Autobiography Website (`se-tsis-autobiography`, `v2.0.0-stage-a`)  
+**Tooling Audited With:** Google Antigravity IDE (Gemini 4 Neon High + Gemini 4 Hydrogen Medium)
 
 ---
 
@@ -9,39 +9,26 @@
 
 | Check | Command | Observed Result |
 | :--- | :--- | :--- |
-| **Unit & UI Tests** | `npm run test` (`vitest run`) | **7 test files passed, 30 tests passed (30)** (`TC-01`–`TC-13` + edge-case tests; exceeds `NFR-06 >= 25`) |
+| **Unit & UI Tests** | `npm run test` (`vitest run`) | **8 test files passed, 43 tests passed (43)** (`i18n`, `biography`, `biographySearch`, `inputGuard`, `outputGuard`, `bioAssistant`, `timelineFilter`, `App`) |
 | **Strict Typecheck** | `npm run typecheck` (`tsc --noEmit`) | **0 errors** (`strict: true`, `noUncheckedIndexedAccess: true`) |
 | **Static Lint (SAST)** | `npm run lint` (`eslint .`) | **0 errors, 0 warnings** |
-| **Production Build** | `npm run build` (`vite build`) | **1590 modules transformed**, `dist/` built cleanly (`3.41s`) |
-| **Production SCA** | `npm audit --omit=dev --audit-level=high` | **0 vulnerabilities** |
+| **GitHub Pages Build** | `npm run build` (`vite build`) | **1596 modules transformed**, built cleanly (`3.40s`) |
+| **InfinityFree Build** | `npm run build:infinityfree` | Relative `./assets/` paths + Apache `.htaccess` verified (`3.33s`) |
+| **Production SCA** | `npm audit --omit=dev --audit-level=high` | **0 vulnerabilities** (after pruning `@google/genai` & 36 unused packages) |
 
 ---
 
-## 2. Confirmed Findings Fixed Across Review Passes
+## 2. Evaluation of Agentic Review Suggestions (Slide 31: `>= 3` Accepted, `>= 1` Corrected, `>= 1` Rejected)
 
-| ID | Severity | Location | Issue Found | Fix Applied & Verified |
-| :--- | :---: | :--- | :--- | :--- |
-| **F1** | Medium | `src/utils/bioAssistant.ts` | Out-of-scope suggestion named `Kyzylorda`/`NIS`/`KBTU`, triggering `outputGuard`'s ungrounded-entity rejection (`TC-07`). | Reworded out-of-scope response to generic categories; verified `TC-07` returns clean `MOCK_ADVISORY`. |
-| **F2** | **High** | `src/utils/biographySearch.ts` | Raw `haystack.includes(token)` caused false-positive substring matches (`"car"` → `"career"`, `"art"` → `"architecture"`) and missed plural/inflected terms (`"computers"`). | Replaced substring search with tokenized word-boundary matching + safe stemming (`biographySearch.test.ts`). |
-| **F3** | Medium | `src/utils/bioAssistant.ts` | Simulated `hallucinate` draft was `< 320` chars despite claiming to exceed length contract. | Expanded simulated hallucination draft to violate length (`> 320`), sentence (`> 3`), HTML (`<script>`), and factual grounding simultaneously; verified all checks trigger. |
-| **F4** | Medium | `src/utils/bioAssistant.ts`, `src/utils/outputGuard.ts` | Responses displayed only `matches[0].snippet` but cited up to 2 `factIds`, weakening provenance accuracy. | Restricted `citedFactIds` strictly to `[primary.factId]` / `[top.factId]` so every citation maps 1-to-1 to the displayed answer. |
-| **F5** | Medium | `src/utils/inputGuard.ts` | Missing prompt-injection/XSS variants (`forget previous instructions`, `jailbreak`, `<iframe>`, `<svg>`). | Hardened `INJECTION_PATTERNS` and added dedicated unit tests (`inputGuard.test.ts`). |
-| **F6** | Low | `src/components/Footer.tsx` | Literal markdown backticks rendered around `` `CSCI 202609` `` in the UI footer. | Removed backticks and added regression assertion in `App.test.tsx`. |
-| **F7** | Low | `src/components/HeroBio.tsx` | External GitHub link rendered a `<Mail>` icon instead of an external-link icon. | Conditionally render `<ExternalLink>` for `https://` links and `<Mail>` only for `mailto:`. |
-| **F8** | Medium | `Header.tsx`, `TimelineSection.tsx`, `AskBekzatWidget.tsx`, `index.html` | Sticky header overlapped `#timeline`/`#ask-bekzat` anchors; missing mobile nav links, `focus-visible` rings, `aria-controls`, `aria-invalid`, over-limit char indicator, and inline SVG favicon. | Added `scroll-mt-20`, responsive nav links, explicit `focus-visible:ring-2`, `aria-controls`/`aria-invalid`, red over-limit counter, higher WCAG light-mode contrast (`stone-600`/`stone-700`), and inline SVG favicon. |
-| **F9** | **High** | `docs/SPEC.md` (`NFR-06`) & `src/__tests__/` | `SPEC.md` specified `>= 25` automated tests while initial build had `17`. | Added 13 targeted edge-case tests (`biographySearch.test.ts`, `outputGuard.test.ts`, `ErrorBoundary`, DOM injection/over-limit tests) bringing suite to **30/30 passing tests**. |
-| **F10** | Medium | `SPEC.md`, `AGENTS.md`, `03_domain_class_diagram.puml`, `DEFENSE_CHEATSHEET.md`, `README.md` | Spec version/filename drift (`Timeline.tsx` vs `TimelineSection.tsx`, `isEditable?` vs `isEditablePlaceholder`, missing `Footer`/`hometown`/`interests`), and live demo order trap in `DEFENSE_CHEATSHEET.md`. | Synced every doc/diagram to exact source names, added live GitHub Pages URL, and fixed the Week 14 live demo sequence. |
+### Accepted Suggestions (`4` Verified & Applied)
+1. **`[Accepted — F2 High]` Word-Boundary + Unicode/CJK Search (`src/utils/biographySearch.ts`):** Raw `haystack.includes(token)` falsely matched `"car"` to `"career"` and failed on Kazakh/Russian/Japanese text. Accepted fix: Unicode property regex `/[^\p{L}\p{N}\s-]/gu`, entity aliases (`ҚБТУ`/`КБТУ`→`kbtu`), and CJK bigram extraction. Verified by 7 tests in `biographySearch.test.ts`.
+2. **`[Accepted — F4 Medium]` Exact 1-to-1 Provenance Citation (`src/utils/bioAssistant.ts`, `outputGuard.ts`):** Previously cited 2 `factIds` while showing only `matches[0].snippet`. Accepted fix: cite strictly `[primary.factId]`. Verified in `bioAssistant.test.ts` and `outputGuard.test.ts`.
+3. **`[Accepted — F8 Medium]` Accessibility & Sticky-Header Scroll Offset (`Header.tsx`, `TimelineSection.tsx`, `AskBekzatWidget.tsx`, `index.html`):** Added `scroll-mt-28`, `focus-visible:ring-2`, `aria-controls`, `aria-invalid`, higher WCAG light contrast (`stone-600`/`stone-700`), and inline SVG favicon.
+4. **`[Accepted — F9 High]` Automated Test Coverage & Zero-PII Guard (`src/__tests__/i18n.test.ts`):** Expanded suite from 17 → 30 → **43 tests**, adding 4-locale key parity and regex enforcement confirming zero phone numbers, IINs, or grades.
 
----
+### Corrected Suggestion (`1` Modified Before Adopting)
+5. **`[Corrected — C1]` Uncommitted BYOK Live Gemini Adapter (`src/utils/geminiAdapter.ts`):** An earlier AI suggestion added `@google/genai` (36 packages) for an optional browser BYOK Gemini mode. **Correction applied by Bekzat:** During the TSIS rubric review (Slide 25: *remove unnecessary packages*, Slide 45: *no credentials/secrets*), I **reverted** the `@google/genai` adapter and pruned 36 packages, keeping the zero-key deterministic + bounded mock adapter so the live 4-language defense has zero API-key risk or network failure modes.
 
-## 3. Unsupported / Intentional Hypotheses `[Rejected]`
-- **`[H1 — Rejected]`:** `maxLength={MAX_QUESTION_LENGTH + 25}` (`225`) on `#qa-question-input` in `src/components/AskBekzatWidget.tsx` is **intentional** so evaluators can type 201–225 characters and verify `AC-05` (`INPUT_TOO_LONG`) live in the UI.
-- **`[H2 — Rejected]`:** No `dangerouslySetInnerHTML`, `innerHTML`, `eval`, or `.env` API secrets exist anywhere in `src/`. All user text renders via escaped React JSX nodes.
-- **`[H3 — Rejected]`:** `vite.config.ts` setting `base: process.env.GITHUB_ACTIONS ? '/se-tsis-autobiography/' : '/'` is verified correct for both local `vite` (`http://localhost:5173/`) and GitHub Pages (`https://sdnaa2.github.io/se-tsis-autobiography/`).
-
----
-
-## 4. Privacy & PII Checklist (`NFR-05`)
-- Zero private PII (no home address, phone number, IIN, or private academic grades).
-- Public contact is limited strictly to `kalenuli.nis@gmail.com` and the public GitHub repository link.
-- `localStorage` stores only `'light' | 'dark'` under `bekzat-bio-theme`.
+### Rejected Suggestions (`2` Unsupported / Intentional Hypotheses Rejected)
+6. **`[Rejected — H1]` Flagging `maxLength={MAX_QUESTION_LENGTH + 25}` (`225`) in `AskBekzatWidget.tsx` as a bug:** **Rejected with evidence** — allowing visitors to type 201–225 characters is intentional so evaluators can test `AC-08` (`INPUT_TOO_LONG` rejection and `aria-invalid="true"`) live in the UI.
+7. **`[Rejected — H2]` Adding a Cosmetic Login Screen for "Restricted Content" (Slide 11):** **Rejected with evidence** — Slide 11 explicitly warns *"Cosmetic login pages without real access control receive no credit."* Because this is a static zero-PII site with no private photos, omitting authentication entirely is the safer, cleaner architectural choice.

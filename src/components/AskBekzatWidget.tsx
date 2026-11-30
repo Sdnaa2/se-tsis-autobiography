@@ -6,18 +6,17 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
+import { Locale, UITranslations } from '../i18n/types';
 import { QAResponse, SimulationMode } from '../types/biography';
 import { askAboutBekzat } from '../utils/bioAssistant';
 import { MAX_QUESTION_LENGTH } from '../utils/inputGuard';
 
-const STARTER_QUESTIONS: readonly string[] = [
-  'Where did Bekzat grow up and start with computers?',
-  'What does Bekzat remember most about NIS Kyzylorda?',
-  'What is he studying at KBTU and aiming for next?',
-  'What are Bekzat’s hobbies and personal motto?',
-];
+interface AskBekzatWidgetProps {
+  locale: Locale;
+  t: UITranslations;
+}
 
-export function AskBekzatWidget() {
+export function AskBekzatWidget({ locale, t }: AskBekzatWidgetProps) {
   const [question, setQuestion] = useState('');
   const [mode, setMode] = useState<SimulationMode>('normal');
   const [response, setResponse] = useState<QAResponse | null>(null);
@@ -25,7 +24,7 @@ export function AskBekzatWidget() {
   const isOverLimit = question.length > MAX_QUESTION_LENGTH;
 
   const runQuery = (text: string, activeMode: SimulationMode) => {
-    const result = askAboutBekzat(text, activeMode);
+    const result = askAboutBekzat(text, activeMode, locale);
     setResponse(result);
   };
 
@@ -38,25 +37,23 @@ export function AskBekzatWidget() {
     <section
       id="ask-bekzat"
       aria-labelledby="qa-heading"
-      className="scroll-mt-20 py-12"
+      className="editorial-reveal scroll-mt-28 border-b border-stone-200 dark:border-stone-800 py-12"
     >
       <div className="rounded-2xl border-2 border-dashed border-amber-400/80 dark:border-amber-700/70 bg-amber-50/50 dark:bg-stone-900/90 p-5 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-amber-900 dark:text-amber-400">
               <Bot className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Bounded Advisory Q&amp;A · Trust Boundary Demo (W11–W12)</span>
+              <span>{t.qaEyebrow}</span>
             </div>
             <h2
               id="qa-heading"
               className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-50"
             >
-              Ask About Bekzat
+              {t.qaHeading}
             </h2>
             <p className="mt-1 text-sm text-stone-700 dark:text-stone-300">
-              Strictly grounded in the frozen biography dataset above. Input is
-              capped at {MAX_QUESTION_LENGTH} characters and guarded against
-              prompt injection.
+              {t.qaSubtitle}
             </p>
           </div>
 
@@ -65,7 +62,7 @@ export function AskBekzatWidget() {
               htmlFor="simulation-mode"
               className="font-mono text-[11px] uppercase tracking-wider text-stone-600 dark:text-stone-400"
             >
-              Defense Simulation Mode
+              {t.simulationModeLabel}
             </label>
             <select
               id="simulation-mode"
@@ -73,16 +70,16 @@ export function AskBekzatWidget() {
               onChange={(e) => setMode(e.target.value as SimulationMode)}
               className="rounded-lg border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-3 py-1.5 text-xs font-medium text-stone-800 dark:text-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-600"
             >
-              <option value="normal">Normal (Mock Grounded)</option>
-              <option value="timeout">Simulate Timeout</option>
-              <option value="error">Simulate Adapter Error</option>
-              <option value="hallucinate">Simulate Hallucination / XSS</option>
+              <option value="normal">{t.modeNormal}</option>
+              <option value="timeout">{t.modeTimeout}</option>
+              <option value="error">{t.modeError}</option>
+              <option value="hallucinate">{t.modeHallucinate}</option>
             </select>
           </div>
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          {STARTER_QUESTIONS.map((starter) => (
+          {t.starterQuestions.map((starter) => (
             <button
               key={starter}
               type="button"
@@ -100,7 +97,7 @@ export function AskBekzatWidget() {
         <form onSubmit={handleSubmit} className="mt-5 flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
             <label htmlFor="qa-question-input" className="sr-only">
-              Ask a question about Bekzat
+              {t.qaInputLabel}
             </label>
             <input
               id="qa-question-input"
@@ -110,7 +107,7 @@ export function AskBekzatWidget() {
               aria-describedby="qa-char-count"
               aria-invalid={isOverLimit}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ask about NIS Kyzylorda, KBTU, openEuler, anime, or test prompt injection..."
+              placeholder={t.qaInputPlaceholder}
               className="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 px-4 py-2.5 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-500 dark:placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600"
             />
             <div
@@ -122,10 +119,10 @@ export function AskBekzatWidget() {
               }`}
             >
               <span>
-                {mode !== 'normal' ? `Active simulation: ${mode}` : ''}
+                {mode !== 'normal' ? `${t.qaActiveSimulationPrefix} ${mode}` : ''}
               </span>
               <span>
-                {question.length}/{MAX_QUESTION_LENGTH} chars
+                {question.length}/{MAX_QUESTION_LENGTH} {t.qaCharsSuffix}
               </span>
             </div>
           </div>
@@ -135,7 +132,7 @@ export function AskBekzatWidget() {
             className="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl bg-stone-900 px-5 text-sm font-medium text-white hover:bg-stone-700 dark:bg-amber-500 dark:text-stone-950 dark:hover:bg-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 transition-colors"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
-            <span>Ask</span>
+            <span>{t.qaAskButton}</span>
           </button>
         </form>
 
@@ -160,21 +157,21 @@ export function AskBekzatWidget() {
                     <>
                       <ShieldAlert className="h-4 w-4 text-red-600 dark:text-red-400" aria-hidden="true" />
                       <span className="text-red-700 dark:text-red-300">
-                        Input Guard Rejected ({response.rejectionCode})
+                        {t.qaBadgeRejected} ({response.rejectionCode})
                       </span>
                     </>
                   ) : response.isFallback ? (
                     <>
                       <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
                       <span className="text-amber-900 dark:text-amber-300">
-                        Safe Deterministic Fallback
+                        {t.qaBadgeFallback}
                       </span>
                     </>
                   ) : (
                     <>
                       <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                       <span className="text-emerald-800 dark:text-emerald-300">
-                        Advisory — Mock Grounded
+                        {t.qaBadgeAdvisory}
                       </span>
                     </>
                   )}
@@ -182,7 +179,7 @@ export function AskBekzatWidget() {
 
                 {response.citedFactIds.length > 0 && (
                   <span className="font-mono text-[11px] text-stone-600 dark:text-stone-400">
-                    Cited: {response.citedFactIds.join(', ')}
+                    {t.qaCitedPrefix} {response.citedFactIds.join(', ')}
                   </span>
                 )}
               </div>
@@ -193,7 +190,7 @@ export function AskBekzatWidget() {
 
               {response.validationNotes.length > 0 && (
                 <p className="mt-2 font-mono text-[11px] text-stone-600 dark:text-stone-400">
-                  Boundary log: {response.validationNotes.join(' ')}
+                  {t.qaBoundaryLogPrefix} {response.validationNotes.join(' ')}
                 </p>
               )}
             </div>

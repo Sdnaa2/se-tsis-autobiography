@@ -6,4 +6,5 @@ afterEach(() => {
   cleanup();
   window.localStorage.clear();
   document.documentElement.classList.remove('dark');
+  document.documentElement.lang = 'en';
 });

@@ -1,0 +1,32 @@
+04_Demo — Deployment & Demonstration Information
+=================================================
+
+Student: Kalenuly Bekzat (24B031047)
+Course:  Software Engineering (CSCI 202609), Fall 2026 — KBTU
+
+1. Public HTTPS URL
+   Primary (GitHub Pages): https://sdnaa2.github.io/se-tsis-autobiography/
+   Optional InfinityFree Mirror: [Add https://24B031047.freedev.app/ if uploaded from dist-infinityfree/]
+
+2. Public Repository & Release Commit
+   Repository: https://github.com/Sdnaa2/se-tsis-autobiography
+   Tag:        v2.0.0-stage-a (update to final commit hash after Stage B peer test)
+
+3. Test Credentials
+   Not applicable — no authentication or login screen is implemented (static public zero-PII site,
+   following Slide 11 guidance against cosmetic login pages).
+
+4. Supported Languages (Live Header Switcher)
+   - Kazakh (ҚАЗ / kk)
+   - Russian (РУС / ru)
+   - English (ENG / en)
+   - Japanese (日本語 / ja — optional 4th bonus language)
+
+5. Known Limitations & Hosting Notes
+   - The "Ask About Bekzat" Q&A widget uses deterministic retrieval + a bounded mock advisory
+     adapter rather than a live cloud LLM API so zero API keys are exposed in browser JavaScript.
+   - Preferences (selected language and Light/Dark theme) are stored locally in browser
+     localStorage and do not sync across devices.
+   - GitHub Pages serves the SPA at /se-tsis-autobiography/; for InfinityFree htdocs/ deployment,
+     run `npm run build:infinityfree` to generate relative-path ./assets/ with Apache .htaccess.
+   - Stage B manual peer user test by 1 classmate/friend is scheduled before final Dec 6 submission.

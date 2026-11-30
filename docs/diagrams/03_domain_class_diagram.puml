@@ -6,7 +6,14 @@ skinparam defaultFontSize 12
 skinparam roundCorner 8
 skinparam shadowing false
 
-title Personal Autobiography Website — Structural Domain & Contract Class Diagram (Week 3)
+title Personal Autobiography Website — 4-Language Domain & Contract Class Diagram (v2.0.0)
+
+enum Locale {
+  KK
+  RU
+  EN
+  JA
+}
 
 enum MilestoneCategory {
   EDUCATION
@@ -27,70 +34,66 @@ enum AnswerSource {
   INPUT_REJECTED
 }
 
+class LocalizedText <<readonly>> {
+  +kk: string
+  +ru: string
+  +en: string
+  +ja: string
+}
+
 class BiographyProfile <<readonly>> {
-  +fullName: string
-  +headline: string
-  +location: string
-  +hometown: string
-  +university: string
-  +program: string
-  +highSchool: string
-  +languages: readonly string[]
-  +careerFocus: string
-  +shortSummary: string
-  +interests: readonly string[]
+  +fullName: LocalizedText
+  +headline: LocalizedText
+  +location: LocalizedText
+  +hometown: LocalizedText
+  +university: LocalizedText
+  +program: LocalizedText
+  +highSchool: LocalizedText
+  +languages: LocalizedList
+  +careerFocus: LocalizedText
+  +shortSummary: LocalizedText
+  +interests: LocalizedList
   +personalQuote: EditableSlot
   +contactLinks: readonly ContactLink[]
 }
 
-class EditableSlot <<readonly>> {
-  +value: string
-  +isEditablePlaceholder: boolean
-  +editHint: string
-}
-
-class ContactLink <<readonly>> {
-  +label: string
-  +href: string
-  +isEditablePlaceholder: boolean
-}
-
 class TimelineMilestone <<readonly>> {
   +id: string
-  +period: string
+  +period: LocalizedText
   +sortOrder: number
-  +title: string
-  +institutionOrPlace: string
+  +title: LocalizedText
+  +institutionOrPlace: LocalizedText
   +category: MilestoneCategory
-  +summary: string
-  +details: readonly string[]
-  +tags: readonly string[]
+  +summary: LocalizedText
+  +details: LocalizedList
+  +tags: LocalizedList
   +isEditablePlaceholder: boolean
+}
+
+class CourseItem <<readonly>> {
+  +id: string
+  +code: string
+  +name: LocalizedText
+  +focus: LocalizedText
+  +tags: readonly string[]
+}
+
+class ProjectItem <<readonly>> {
+  +id: string
+  +title: LocalizedText
+  +description: LocalizedText
+  +stack: readonly string[]
+  +link?: string
 }
 
 class BiographyDataset <<readonly>> {
   +profile: BiographyProfile
   +milestones: readonly TimelineMilestone[]
-  +coreValues: readonly string[]
-}
-
-class QARequest {
-  +question: string
-  +mode: SimulationMode
-}
-
-class InputValidationResult {
-  +ok: boolean
-  +sanitizedQuestion: string
-  +errorCode: "EMPTY_INPUT" | "INPUT_TOO_LONG" | "PROMPT_INJECTION_BLOCKED" | null
-  +message: string | null
-}
-
-class FactMatch {
-  +factId: string
-  +title: string
-  +snippet: string
-  +score: number
+  +courses: readonly CourseItem[]
+  +projects: readonly ProjectItem[]
+  +achievements: LocalizedList
+  +futurePlans: LocalizedList
+  +coreValues: LocalizedList
 }
 
 class QAResponse {
@@ -104,11 +107,11 @@ class QAResponse {
 
 BiographyDataset "1" *-- "1" BiographyProfile : contains
 BiographyDataset "1" *-- "1..*" TimelineMilestone : chronicles
-BiographyProfile "1" *-- "1" EditableSlot : quote
-BiographyProfile "1" *-- "0..*" ContactLink : links
+BiographyDataset "1" *-- "1..*" CourseItem : learning portfolio
+BiographyDataset "1" *-- "1..*" ProjectItem : skill evidence
 TimelineMilestone --> MilestoneCategory : categorized by
-QARequest --> SimulationMode : configures
+BiographyProfile ..> LocalizedText : indexed by Locale
 QAResponse --> AnswerSource : provenance
-QAResponse ..> FactMatch : cites factIds
+Locale ..> LocalizedText : selects
 
 @enduml

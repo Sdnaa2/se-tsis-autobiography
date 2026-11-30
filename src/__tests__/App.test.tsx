@@ -7,22 +7,42 @@ function ExplodingChild(): JSX.Element {
   throw new Error('Boom');
 }
 
-describe('App editorial UI & trust boundaries (TC-02, TC-04, TC-05, TC-13)', () => {
-  it('renders Bekzat’s profile, quote, clean footer, and all timeline chapters (TC-02)', () => {
+describe('App 4-language editorial UI, sections & trust boundaries', () => {
+  it('renders Hero, SVG monogram, Timeline, Courses, Plans, Privacy Statement, and clean Footer', () => {
     render(<App />);
-    expect(
-      screen.getByRole('heading', { name: 'Kalenuly Bekzat' }),
-    ).toBeInTheDocument();
-    expect(screen.getAllByText(/Kyzylorda/i).length).toBeGreaterThan(0);
-    expect(
-      screen.getByText(/First Spark at the Keyboard/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', {
-        name: /Nazarbayev Intellectual School \(NIS\)/i,
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/CSCI 202609/)).not.toHaveTextContent('`CSCI 202609`');
+    expect(screen.getByRole('heading', { name: 'Kalenuly Bekzat' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /monogram emblem/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /KBTU Coursework & Foundations/i })).toBeInTheDocument();
+    expect(screen.getByText('CSCI 202609')).toBeInTheDocument();
+    expect(screen.getByText('CSCI 1209')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Projects, Achievements & Future Plans/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Public Privacy Statement/i })).toBeInTheDocument();
+    expect(screen.getByText(/CSCI 202609.*TSIS Project/)).not.toHaveTextContent('`CSCI 202609`');
+  });
+
+  it('switches live across Kazakh (kk), Russian (ru), Japanese (ja), and English (en) while updating <html lang> and <title>', () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Қазақша' }));
+    expect(document.documentElement.lang).toBe('kk');
+    expect(document.title).toContain('Қаленұлы Бекзат');
+    expect(window.localStorage.getItem('bekzat-bio-lang')).toBe('kk');
+    expect(screen.getByRole('heading', { name: 'Қаленұлы Бекзат' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Құпиялылық туралы мәлімдеме/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Русский' }));
+    expect(document.documentElement.lang).toBe('ru');
+    expect(document.title).toContain('Каленулы Бекзат');
+    expect(screen.getByRole('heading', { name: 'Каленулы Бекзат' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '日本語' }));
+    expect(document.documentElement.lang).toBe('ja');
+    expect(document.title).toContain('カレヌリ・ベクザット');
+    expect(screen.getByRole('heading', { name: 'カレヌリ・ベクザット' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'English' }));
+    expect(document.documentElement.lang).toBe('en');
+    expect(screen.getByRole('heading', { name: 'Kalenuly Bekzat' })).toBeInTheDocument();
   });
 
   it('toggles Light and Dark theme and persists to localStorage (TC-05)', () => {
@@ -34,28 +54,19 @@ describe('App editorial UI & trust boundaries (TC-02, TC-04, TC-05, TC-13)', () 
     expect(window.localStorage.getItem('bekzat-bio-theme')).toBe('dark');
   });
 
-  it('filters timeline categories, reverses chronological order, and expands/collapses chapter notes (TC-04)', () => {
+  it('filters timeline categories, reverses order, and expands/collapses chapter notes (TC-04)', () => {
     render(<App />);
-    const sortBtn = screen.getByRole('button', { name: /oldest → newest/i });
-    fireEvent.click(sortBtn);
-    expect(
-      screen.getByRole('button', { name: /newest → oldest/i }),
-    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /oldest → newest/i }));
+    expect(screen.getByRole('button', { name: /newest → oldest/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Technical' }));
-    expect(
-      screen.getByText(/Software Engineering & Linux Systems Practice/i),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByText(/First Spark at the Keyboard/i),
-    ).not.toBeInTheDocument();
+    expect(screen.getByText(/Software Engineering & Linux Systems Practice/i)).toBeInTheDocument();
+    expect(screen.queryByText(/First Spark at the Keyboard/i)).not.toBeInTheDocument();
 
     const expandBtn = screen.getByRole('button', { name: /read chapter notes/i });
     expect(expandBtn).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(expandBtn);
-    expect(
-      screen.getByRole('button', { name: /hide notes/i }),
-    ).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: /hide notes/i })).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('renders distinct Advisory vs Deterministic Fallback badges in Q&A (TC-13)', () => {
@@ -65,17 +76,24 @@ describe('App editorial UI & trust boundaries (TC-02, TC-04, TC-05, TC-13)', () 
 
     fireEvent.change(input, { target: { value: 'Tell me about NIS Kyzylorda' } });
     fireEvent.click(submit);
-    expect(screen.getByTestId('qa-provenance-badge')).toHaveTextContent(
-      /Advisory — Mock Grounded/i,
-    );
+    expect(screen.getByTestId('qa-provenance-badge')).toHaveTextContent(/Advisory — Mock Grounded/i);
 
     fireEvent.change(screen.getByLabelText(/defense simulation mode/i), {
       target: { value: 'hallucinate' },
     });
     fireEvent.click(submit);
-    expect(screen.getByTestId('qa-provenance-badge')).toHaveTextContent(
-      /Safe Deterministic Fallback/i,
+    expect(screen.getByTestId('qa-provenance-badge')).toHaveTextContent(/Safe Deterministic Fallback/i);
+  });
+
+  it('runs localized Q&A starter queries after switching to Kazakh', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Қазақша' }));
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: /Қызылорда НЗМ туралы Бекзаттың ең жылы естелігі қандай/i,
+      }),
     );
+    expect(screen.getByTestId('qa-provenance-badge')).toHaveTextContent(/Кеңестік жауап/i);
   });
 
   it('displays Input Guard rejection for prompt injection and >200-char inputs in DOM', () => {
@@ -101,16 +119,14 @@ describe('App editorial UI & trust boundaries (TC-02, TC-04, TC-05, TC-13)', () 
     );
   });
 
-  it('renders ErrorBoundary fallback UI when a child throws (NFR-04)', () => {
+  it('renders localized ErrorBoundary fallback UI when a child throws (NFR-04)', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     render(
-      <ErrorBoundary>
+      <ErrorBoundary locale="kk">
         <ExplodingChild />
       </ErrorBoundary>,
     );
-    expect(
-      screen.getByRole('heading', { name: /something went wrong/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Күтпеген қате орын алды/i })).toBeInTheDocument();
     spy.mockRestore();
   });
 });

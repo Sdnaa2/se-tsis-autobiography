@@ -1,0 +1,10 @@
+# UTF-8 default encoding for Kazakh/Russian/Japanese static assets on InfinityFree (Apache)
+AddDefaultCharset UTF-8
+
+# Enforce HTTPS when served over plain HTTP
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

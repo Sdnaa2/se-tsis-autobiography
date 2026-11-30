@@ -6,18 +6,18 @@ skinparam defaultFontSize 12
 skinparam roundCorner 8
 skinparam shadowing false
 
-title Bounded 'Ask About Bekzat' Q&A — Trust Boundary, Injection Defense & Fallback Sequence (Weeks 3, 11-12)
+title 4-Language Bounded 'Ask About Bekzat' Q&A — Trust Boundary & Fallback Sequence (v2.0.0)
 
 actor "Visitor / Instructor" as Visitor
 
 box "Untrusted Input Layer" #FFF8E7
-  participant "AskBekzatWidget\n(React UI)" as UI
-  participant "inputGuard.ts\nvalidateQuestionInput()" as InputGuard
+  participant "AskBekzatWidget\n(React UI + active Locale)" as UI
+  participant "inputGuard.ts\nvalidateQuestionInput(q, locale)" as InputGuard
 end box
 
 box "Authoritative Deterministic Core" #E8F8F5
-  participant "biographySearch.ts\nretrieveRelevantFacts()" as Search
-  database "BIOGRAPHY_DATA\n(Deep-Frozen readonly)" as Data
+  participant "biographySearch.ts\nretrieveRelevantFacts(q, data, 2, locale)" as Search
+  database "BIOGRAPHY_DATA\n(Deep-Frozen 4-Locale)" as Data
 end box
 
 box "Bounded Advisory Boundary" #EEF2FF
@@ -25,35 +25,35 @@ box "Bounded Advisory Boundary" #EEF2FF
   participant "outputGuard.ts\nvalidateAssistantOutput()\n+ buildDeterministicFallback()" as OutputGuard
 end box
 
-Visitor -> UI : 1. Enter question (+ optional SimulationMode)
-UI -> InputGuard : 2. validateQuestionInput(rawQuestion)
+Visitor -> UI : 1. Select language (KK/RU/EN/JA)\n+ enter question (+ optional SimulationMode)
+UI -> InputGuard : 2. validateQuestionInput(rawQuestion, locale)
 
-alt Empty / >200 chars / Prompt Injection Detected (AC-05, AC-06)
-  InputGuard --> UI : { ok: false, errorCode, safeMessage }
-  UI -> Visitor : Display safe validation notice\n(Authoritative biography untouched)
+alt Empty / >200 chars / EN, RU, KK, JA Injection or XSS (AC-08)
+  InputGuard --> UI : { ok: false, errorCode, localizedSafeMessage }
+  UI -> Visitor : Display red Input Guard notice\n(Authoritative biography untouched)
 else Valid Sanitized Question
   InputGuard --> UI : { ok: true, sanitizedQuestion }
-  UI -> Search : 3. retrieveRelevantFacts(sanitizedQuestion, BIOGRAPHY_DATA)
-  Search -> Data : Read-only lookup
-  Data --> Search : Frozen profile & milestone records
-  Search --> UI : 4. FactMatch[] (0..3 grounded snippets)
+  UI -> Search : 3. Unicode + CJK bigram tokenization & alias match
+  Search -> Data : Read-only localized lookup (milestones, courses, profile)
+  Data --> Search : Frozen records
+  Search --> UI : 4. FactMatch[] (ranked by relevance)
 
-  UI -> Adapter : 5. runMockAdvisoryAdapter(sanitizedQuestion, factMatches, mode)
+  UI -> Adapter : 5. runMockAdvisoryAdapter(question, matches, mode, locale)
 
-  alt mode == NORMAL (Response within timeout)
-    Adapter --> OutputGuard : Raw advisory text + citedFactIds
-    OutputGuard -> OutputGuard : 6. Check Output Contract (AC-04, AC-07)\n- Non-empty, <= 320 chars, <= 3 sentences\n- No raw HTML/script tags\n- No ungrounded/contradictory claims
+  alt mode == NORMAL
+    Adapter --> OutputGuard : Draft text (matches[0].snippet or localized OOS)
+    OutputGuard -> OutputGuard : 6. Check Output Contract\n- Non-empty, <=320 chars, <=3 sentences (EN/RU/KK/JA)\n- Zero HTML tags, zero ungrounded claims
     alt Contract Valid
-      OutputGuard --> UI : 7a. QAResponse\n{ source: MOCK_ADVISORY, isFallback: false, citedFactIds }
-    else Contract Violated (e.g. Over-length / Contradiction)
-      OutputGuard --> UI : 7b. buildDeterministicFallback(factMatches)\n{ source: DETERMINISTIC_FALLBACK, isFallback: true }
+      OutputGuard --> UI : 7a. QAResponse\n{ source: MOCK_ADVISORY, citedFactIds: [primary.factId] }
+    else Contract Violated
+      OutputGuard --> UI : 7b. buildDeterministicFallback(matches, reason, locale)
     end
-  else mode == TIMEOUT | ERROR | HALLUCINATE (AC-07)
-    Adapter --> OutputGuard : Simulated failure or ungrounded draft
-    OutputGuard --> UI : 7c. buildDeterministicFallback(factMatches)\n{ source: DETERMINISTIC_FALLBACK, isFallback: true }
+  else mode == TIMEOUT | ERROR | HALLUCINATE
+    Adapter --> OutputGuard : Simulated failure or fabricated draft
+    OutputGuard --> UI : 7c. buildDeterministicFallback(matches, reason, locale)\n{ source: DETERMINISTIC_FALLBACK, isFallback: true }
   end
 
-  UI -> Visitor : 8. Render answer inside clearly separated Advisory Card\nwith provenance badge + cited milestone IDs (AC-08)
+  UI -> Visitor : 8. Render localized answer in separated Advisory Card\nwith provenance badge + single exact factId
 end
 
 @enduml

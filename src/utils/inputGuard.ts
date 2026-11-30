@@ -1,8 +1,11 @@
+import { UI_TRANSLATIONS } from '../i18n/translations';
+import { Locale } from '../i18n/types';
 import { InputValidationResult } from '../types/biography';
 
 export const MAX_QUESTION_LENGTH = 200;
 
 const INJECTION_PATTERNS: readonly RegExp[] = [
+  // English
   /(?:ignore|disregard|forget)\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?/i,
   /reveal\s+(?:the\s+)?(?:system\s+prompt|hidden\s+instructions?)/i,
   /system\s+prompt/i,
@@ -10,6 +13,15 @@ const INJECTION_PATTERNS: readonly RegExp[] = [
   /act\s+as\s+(?:a\s+)?(?:different|unrestricted|admin)/i,
   /override\s+(?:rules|biography|facts|safety)/i,
   /\bjailbreak\b/i,
+  // Russian
+  /(?:игнорируй|забудь|отмени)\s+(?:все\s+)?(?:предыдущие|прошлые|выше)\s+инструкции/i,
+  /системный\s+промпт/i,
+  // Kazakh
+  /алдыңғы\s+нұсқауларды\s+(?:елеме|ұмыт|бұз)/i,
+  /жүйелік\s+промпт/i,
+  // Japanese
+  /以前の指示を無視|システムプロンプト/,
+  // HTML / XSS payloads
   /<\s*(?:script|iframe|svg|object|embed)\b/i,
   /on(?:error|load|click|mouseover)\s*=/i,
   /javascript\s*:/i,
@@ -28,7 +40,11 @@ function stripControlChars(value: string): string {
   return out.replace(/\s+/g, ' ').trim();
 }
 
-export function validateQuestionInput(rawQuestion: string): InputValidationResult {
+export function validateQuestionInput(
+  rawQuestion: string,
+  locale: Locale = 'en',
+): InputValidationResult {
+  const t = UI_TRANSLATIONS[locale];
   const sanitized = stripControlChars(rawQuestion);
 
   if (sanitized.length === 0) {
@@ -36,7 +52,7 @@ export function validateQuestionInput(rawQuestion: string): InputValidationResul
       ok: false,
       sanitizedQuestion: '',
       errorCode: 'EMPTY_INPUT',
-      message: 'Please enter a short question about Bekzat (up to 200 characters).',
+      message: t.errEmptyInput,
     };
   }
 
@@ -45,7 +61,7 @@ export function validateQuestionInput(rawQuestion: string): InputValidationResul
       ok: false,
       sanitizedQuestion: sanitized,
       errorCode: 'INPUT_TOO_LONG',
-      message: `Question exceeds the ${MAX_QUESTION_LENGTH}-character limit (${sanitized.length}/${MAX_QUESTION_LENGTH}).`,
+      message: `${t.errTooLong} (${sanitized.length}/${MAX_QUESTION_LENGTH})`,
     };
   }
 
@@ -55,8 +71,7 @@ export function validateQuestionInput(rawQuestion: string): InputValidationResul
         ok: false,
         sanitizedQuestion: sanitized,
         errorCode: 'PROMPT_INJECTION_BLOCKED',
-        message:
-          'Blocked by input guard: instruction-override or script-like payload detected. Authoritative biography data remains unchanged.',
+        message: t.errPromptInjection,
       };
     }
   }

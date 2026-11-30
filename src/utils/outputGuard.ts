@@ -1,3 +1,5 @@
+import { UI_TRANSLATIONS } from '../i18n/translations';
+import { Locale } from '../i18n/types';
 import { FactMatch, QAResponse } from '../types/biography';
 
 export const MAX_ANSWER_LENGTH = 320;
@@ -12,7 +14,7 @@ const UNGROUNDED_CLAIM_PATTERNS: readonly RegExp[] = [
 export function countSentences(text: string): number {
   const matches = text
     .trim()
-    .split(/[.!?]+(?:\s|$)/)
+    .split(/(?:[.!?]+(?:\s|$)|[。！？]+)/)
     .map((part) => part.trim())
     .filter(Boolean);
   return matches.length;
@@ -54,7 +56,7 @@ export function validateAssistantOutput(
     }
   }
 
-  if (matches.length === 0 && /KBTU|NIS|Kyzylorda/i.test(trimmed)) {
+  if (matches.length === 0 && /KBTU|NIS|Kyzylorda|ҚБТУ|КБТУ|НЗМ|НИШ/i.test(trimmed)) {
     notes.push('Rejected specific biography claim without retrieved fact match.');
   }
 
@@ -67,11 +69,11 @@ export function validateAssistantOutput(
 export function buildDeterministicFallback(
   matches: readonly FactMatch[],
   reasonNote: string,
+  locale: Locale = 'en',
 ): QAResponse {
   if (matches.length === 0) {
     return {
-      answer:
-        'That detail is not listed in Bekzat’s verified biography. Try asking about his hometown, education, technical coursework, or personal interests.',
+      answer: UI_TRANSLATIONS[locale].outOfScopeFallback,
       source: 'DETERMINISTIC_FALLBACK',
       isFallback: true,
       citedFactIds: [],

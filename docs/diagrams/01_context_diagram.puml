@@ -6,35 +6,38 @@ skinparam defaultFontSize 12
 skinparam roundCorner 8
 skinparam shadowing false
 
-title Personal Autobiography Website — System Context Diagram (Week 3)
+title Personal Autobiography Website — System Context Diagram (v2.0.0)
 
 actor "Visitor / SE Instructor\n(Evaluator)" as Visitor
 actor "Site Owner / Author\n(Kalenuly Bekzat)" as Author
 
-rectangle "Autobiography SPA\n(React + TypeScript + Vite)\n\n- Editorial Profile & Bio\n- Interactive Education Timeline\n- Light / Dark Theme Toggle\n- Bounded 'Ask About Bekzat' Q&A" as SPA #E8F8F5
+rectangle "4-Language Autobiography SPA\n(React + TypeScript + Vite)\n\n- KK / RU / EN / JA Live Switcher\n- Editorial Profile, Timeline & Courses\n- Projects, Plans & Privacy Statement\n- Bounded 'Ask About Bekzat' Q&A" as SPA #E8F8F5
 
-database "Browser localStorage\n(Theme Preference Only;\nZero PII Stored)" as LocalStorage #F8FAFC
+database "Browser localStorage\n(Theme & Language Only;\nZero PII Stored)" as LocalStorage #F8FAFC
 
-cloud "GitHub Platform" as GitHub #EEF2FF {
-  component "Git Repository\n(Source, SPEC.md, AGENTS.md,\nPlantUML, Tests, AI_Evidence)" as Repo
-  component "GitHub Actions CI/CD\n(Vitest, tsc, ESLint,\nBuild, npm audit)" as CI
-  component "GitHub Pages\n(Static HTTPS Hosting)" as Pages
+cloud "Static HTTPS Hosting" as Hosting #EEF2FF {
+  component "GitHub Repository\n(Source, SPEC, PlantUML,\nAGENTS.md, LICENSE, Tests)" as Repo
+  component "GitHub Actions CI/CD\n(Vitest 43, tsc, ESLint,\nBuild, npm audit)" as CI
+  component "GitHub Pages\n(Primary HTTPS Host)" as Pages
+  component "InfinityFree htdocs/\n(Optional Free Subdomain\nvia build:infinityfree)" as InfinityFree
 }
 
 Visitor --> Pages : Opens public URL (HTTPS)
+Visitor ..> InfinityFree : Optional mirror URL (HTTPS)
 Pages --> SPA : Serves static HTML/CSS/JS bundle
-Visitor --> SPA : Reads timeline, toggles theme,\nasks bounded Q&A questions
-SPA <--> LocalStorage : Saves/loads theme ('light' | 'dark')
+Visitor --> SPA : Switches KK/RU/EN/JA, toggles theme,\nbrowses sections, asks bounded Q&A
+SPA <--> LocalStorage : Persists theme & locale
 
-Author --> Repo : Commits biography updates,\nspec, code, tests & docs (Git)
-Repo --> CI : Triggers automated verification\non push / pull_request
-CI --> Pages : Deploys verified dist/ bundle\non passing main branch
+Author --> Repo : Commits biography, docs, tests & UI (Git)
+Repo --> CI : Triggers automated verification on push/PR
+CI --> Pages : Deploys verified dist/ on main
+Author ..> InfinityFree : Uploads dist-infinityfree/ if required
 
 note right of SPA
-  Privacy & Security Boundary (W5/W12):
-  - 100% static client-side execution
-  - No backend DB or exposed API keys
-  - Deep-frozen authoritative biography data
+  Privacy & Security Boundary (Task #02 & #06):
+  - 100% static client-side execution (Zero PII / Zero API keys)
+  - Deep-frozen 4-language biography data
+  - UTF-8 verified for Kazakh, Russian, English & Japanese
 end note
 
 @enduml

@@ -1,3 +1,5 @@
+import { LocalizedList, LocalizedText } from '../i18n/types';
+
 export type MilestoneCategory = 'education' | 'technical' | 'personal';
 
 export type SortDirection = 'asc' | 'desc';
@@ -15,50 +17,70 @@ export type InputErrorCode =
   | 'PROMPT_INJECTION_BLOCKED';
 
 export interface EditableSlot {
-  readonly value: string;
+  readonly value: LocalizedText;
   readonly isEditablePlaceholder: boolean;
   readonly editHint: string;
 }
 
 export interface ContactLink {
-  readonly label: string;
+  readonly label: LocalizedText;
   readonly href: string;
   readonly isEditablePlaceholder: boolean;
 }
 
 export interface BiographyProfile {
-  readonly fullName: string;
-  readonly headline: string;
-  readonly location: string;
-  readonly hometown: string;
-  readonly university: string;
-  readonly program: string;
-  readonly highSchool: string;
-  readonly languages: readonly string[];
-  readonly careerFocus: string;
-  readonly shortSummary: string;
-  readonly interests: readonly string[];
+  readonly fullName: LocalizedText;
+  readonly headline: LocalizedText;
+  readonly location: LocalizedText;
+  readonly hometown: LocalizedText;
+  readonly university: LocalizedText;
+  readonly program: LocalizedText;
+  readonly highSchool: LocalizedText;
+  readonly languages: LocalizedList;
+  readonly careerFocus: LocalizedText;
+  readonly shortSummary: LocalizedText;
+  readonly interests: LocalizedList;
   readonly personalQuote: EditableSlot;
   readonly contactLinks: readonly ContactLink[];
 }
 
 export interface TimelineMilestone {
   readonly id: string;
-  readonly period: string;
+  readonly period: LocalizedText;
   readonly sortOrder: number;
-  readonly title: string;
-  readonly institutionOrPlace: string;
+  readonly title: LocalizedText;
+  readonly institutionOrPlace: LocalizedText;
   readonly category: MilestoneCategory;
-  readonly summary: string;
-  readonly details: readonly string[];
-  readonly tags: readonly string[];
+  readonly summary: LocalizedText;
+  readonly details: LocalizedList;
+  readonly tags: LocalizedList;
   readonly isEditablePlaceholder: boolean;
+}
+
+export interface CourseItem {
+  readonly id: string;
+  readonly code: string;
+  readonly name: LocalizedText;
+  readonly focus: LocalizedText;
+  readonly tags: readonly string[];
+}
+
+export interface ProjectItem {
+  readonly id: string;
+  readonly title: LocalizedText;
+  readonly description: LocalizedText;
+  readonly stack: readonly string[];
+  readonly link?: string;
 }
 
 export interface BiographyDataset {
   readonly profile: BiographyProfile;
   readonly milestones: readonly TimelineMilestone[];
-  readonly coreValues: readonly string[];
+  readonly courses: readonly CourseItem[];
+  readonly projects: readonly ProjectItem[];
+  readonly achievements: LocalizedList;
+  readonly futurePlans: LocalizedList;
+  readonly coreValues: LocalizedList;
 }
 
 export interface InputValidationResult {
