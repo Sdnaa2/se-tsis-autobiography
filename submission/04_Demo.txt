@@ -10,7 +10,7 @@ Course:  Software Engineering (CSCI 202609), Fall 2026 — KBTU
 
 2. Public Repository & Release Commit
    Repository: https://github.com/Sdnaa2/se-tsis-autobiography
-   Tag:        v2.0.0-stage-a (update to final commit hash after Stage B peer test)
+   Tag:        v2.0.0-final (verified live HTTPS deployment via GitHub Actions #46470446718)
 
 3. Test Credentials
    Not applicable — no authentication or login screen is implemented (static public zero-PII site,

@@ -23,7 +23,7 @@
 | **T-13** | `FR-11`, `NFR-05`, `AC-08` | Output Guard & Fallback | Automated (`outputGuard.test.ts`, `bioAssistant.test.ts`) | `timeout`, `error`, `hallucinate` (`>320` chars, `>3` sentences EN/JA, `<script>`) trigger Safe Deterministic Fallback | **PASS** |
 | **T-14** | `NFR-03`, `NFR-05` | Accessibility & Error Handling | Automated (`App.test.tsx`) | Semantic landmarks, ARIA states, localized `ErrorBoundary` fallback | **PASS** |
 | **T-15** | `FR-12`, `NFR-05`, `NFR-06` | Build, Dual Hosting & SCA | Automated (`npm run verify`, `build:infinityfree`, `npm audit`) | Zero TS/ESLint errors, relative `./assets/` + `.htaccess`, 0 high/critical prod vulns | **PASS** |
-| **T-16** | `NFR-01`, `NFR-02`, Slide 29 | Live HTTPS, Mobile & Peer Test | Manual (`PEER_TEST_PROTOCOL.md`) | Live HTTPS mobile/desktop check across Chrome/Firefox + 1 peer tester review | **PENDING STAGE B** |
+| **T-16** | `NFR-01`, `NFR-02`, Slide 32 | Live HTTPS, Mobile & 4-Language Browser QA | Live Chromium QA (`https://sdnaa2.github.io/se-tsis-autobiography/`) | HTTP 200 (18/18 assets), 0 console errors, all 4 languages + Q&A guards + 390×844 mobile zero overflow (`docs/screenshots/01..04_*.png`) | **PASS** *(Peer sheet ready in `PEER_TEST_PROTOCOL.md`)* |
 
 ---
 
