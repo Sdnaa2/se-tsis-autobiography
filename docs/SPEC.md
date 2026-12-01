@@ -6,7 +6,7 @@
 - **Instructor:** Jomart Aldamuratov (`z.aldamuratov@kbtu.kz`)
 - **Methodology:** **RePPIT** (*Research → Propose → Plan → Implement → Test*) + Incremental Agile (3 Iterations)
 - **Generative AI Policy:** **Level D — AI-Integrated** (full disclosure in `submission/03_AI_Evidence.pdf` & `docs/AI_Evidence.md`)
-- **Spec Version:** `v2.0.0-stage-a` (4-Language `KK / RU / EN / JA` + Dual Hosting Release)
+- **Spec Version:** `v2.1.0-polished` (4-Page `KK / RU / EN / JA` Elevated Editorial Studio + Dual Hosting Release)
 
 ---
 
@@ -30,8 +30,8 @@
 
 | ID | Requirement | Detailed Specification |
 | :--- | :--- | :--- |
-| **FR-01** | **Editorial Hero & SVG Monogram** | Display Kalenuly Bekzat's name, headline, origin (`Kyzylorda → Almaty`), education summary (`NIS Kyzylorda → KBTU`), personal quote, and original student-authored SVG monogram with localized accessible label. |
-| **FR-02** | **4-Language Switcher (`KK / RU / EN / JA`)** | Always-accessible header switcher updating all essential content, nav labels, buttons, validation messages, `<html lang>`, and `<title>` without losing context; persists in `localStorage`. |
+| **FR-01** | **Editorial Hero, 4-Page Navigation & SVG Monogram** | Display Kalenuly Bekzat's name, headline, origin (`Kyzylorda → Almaty`), education summary (`NIS Kyzylorda → KBTU`), personal quote, 4 quick-stats tiles, 3 Explore cards, and original student-authored SVG monogram across 4 navigable pages (`#/`, `#/journey`, `#/portfolio`, `#/qa`) via `useRoute.ts`. |
+| **FR-02** | **4-Language Switcher (`KK / RU / EN / JA`)** | Always-accessible header switcher updating all essential content, 4-page nav labels, buttons, validation messages, `<html lang>`, and page-specific `<title>` without losing active route; persists in `localStorage`. |
 | **FR-03** | **Immutable Single-Source Registry** | Store all localized biography data in `src/data/biography.ts`, recursively locked via `deepFreeze()` (`Object.freeze`). |
 | **FR-04** | **Interactive Chronological Timeline** | Render 5 life/education chapters with category filtering (`All`, `Education`, `Technical`, `Personal`), ascending/descending sort toggle, and expandable chapter notes (`aria-expanded`/`aria-controls`). |
 | **FR-05** | **Completed Subjects Portfolio** | Render KBTU 5th-semester CSS subjects (`CSCI 202609`, `CSCI 1209`, `CSCI 3115`, `MAT 2249`, `CEEN 2101`, `PE`) with truthful topic descriptions and zero grades. |
@@ -81,13 +81,13 @@
 | :---: | :--- | :--- |
 | **Iteration 1** | `v1.0.0-release` | Baseline English editorial SPA, deep-frozen `biography.ts`, interactive Timeline, bounded Q&A widget, 4 PlantUML diagrams, `AGENTS.md`, 17 Vitest tests, GitHub Actions CI + GitHub Pages deployment. |
 | **Iteration 2** | `v1.1.0-audited` | Week 11 independent read-only audit (`F1`–`F10`): word-boundary/stemming search, exact single-fact citation, WCAG contrast/focus/ARIA fixes, favicon, synced docs, expanded to 30 tests. |
-| **Iteration 3** | `v2.0.0-stage-a` → `v2.1.0-final` | Full 4-language (`KK`/`RU`/`EN`/`JA`) i18n + Unicode/CJK search, Courses/Plans/Achievements/Privacy sections, SVG monogram, `prefers-reduced-motion` animations, InfinityFree `htdocs/` build, MIT `LICENSE`, 43+ automated tests, peer user test (Stage B), and exact 5-file submission package. |
+| **Iteration 3** | `v2.0.0-stage-a` → `v2.1.0-polished` | Full 4-language (`KK`/`RU`/`EN`/`JA`) i18n + Unicode/CJK search, 4-page hash routing (`#/`, `#/journey`, `#/portfolio`, `#/qa`) + Elevated Editorial Studio visual polish closing real Dec 1 Peer Defect `PD-01`, Courses/Plans/Achievements/Privacy sections, SVG monogram, `prefers-reduced-motion` animations, InfinityFree `htdocs/` build, MIT `LICENSE`, **45 automated tests**, and exact 4-item Prof. Aldamuratov submission package. |
 
 ### 5.2 Teacher Supervision Checkpoints Log (Slide 49)
 | Checkpoint | Milestone | Recorded Evidence & Adjustments |
 | :---: | :--- | :--- |
 | **#01** | **Requirements Approval** | Locked scope, target audience, zero-PII boundary, 12 FRs / 7 NFRs, and Given/When/Then acceptance criteria in `docs/SPEC.md`. |
-| **#02** | **Design Approval** | Completed sitemap, desktop/mobile wireframes (`docs/DESIGN_ARCHITECTURE.md`), 4 editable PlantUML models, and 4-language i18n architecture. |
+| **#02** | **Design Approval** | Completed 4-page sitemap, desktop/mobile wireframes (`docs/DESIGN_ARCHITECTURE.md`), 4 editable PlantUML models + rendered SVGs, and 4-language i18n architecture. |
 | **#03** | **Prototype Review** | Deployed live HTTPS prototype (`v1.0.0-release`), inspected dependencies, and reverted experimental `@google/genai` BYOK adapter to eliminate unnecessary runtime packages and API-key risk. |
-| **#04** | **Quality Review** | Executed Week 11 agentic review (`F1`–`F10`), verified 43 automated tests + `tsc`/`eslint`/`npm audit` (0 high/critical), prepared `docs/PEER_TEST_PROTOCOL.md` for Stage B classmate test. |
-| **#05** | **Launch Review** | Verified live HTTPS URL, tagged final release, compiled 400–600 word reflection, `01_Report.pdf`, `03_AI_Evidence.pdf`, `04_Demo.txt`, and `05_presentation.pptx`. |
+| **#04** | **Quality Review** | Executed Week 11 agentic review (`F1`–`F10`), conducted real Dec 1 peer test (`Peer Tester A.`), closed `PD-01` via Elevated Editorial Studio 4-page redesign, and verified **45 automated tests** + `tsc`/`eslint`/`npm audit` (0 high/critical). |
+| **#05** | **Launch Review** | Verified live HTTPS 4-page site in Chromium (0 console errors, 0 failed requests, 0 mobile overflow), tagged `v2.1.0-polished`, compiled standalone `01_Report.pdf` (with 400–600 word reflection), verbatim `03_AI_Evidence.pdf`, and `04_Demo.txt`. |

@@ -1,32 +1,41 @@
 04_Demo — Deployment & Demonstration Information
 =================================================
 
-Student: Kalenuly Bekzat (24B031047)
-Course:  Software Engineering (CSCI 202609), Fall 2026 — KBTU
+Student:    Kalenuly Bekzat (24B031047)
+Course:     Software Engineering (CSCI 202609), Fall 2026 — KBTU
+Instructor: Jomart Aldamuratov
 
-1. Public HTTPS URL
-   Primary (GitHub Pages): https://sdnaa2.github.io/se-tsis-autobiography/
-   Optional InfinityFree Mirror: [Add https://24B031047.freedev.app/ if uploaded from dist-infinityfree/]
+1. Public HTTPS URL(s)
+   Primary (GitHub Pages):  https://sdnaa2.github.io/se-tsis-autobiography/
+   InfinityFree Mirror:     [PENDING PHASE 2 UPLOAD — upload dist-infinityfree/* to htdocs/ at e.g. https://24B031047.freedev.app/]
 
-2. Public Repository & Release Commit
+2. Public Repository & Release Tag
    Repository: https://github.com/Sdnaa2/se-tsis-autobiography
-   Tag:        v2.0.0-final (verified live HTTPS deployment via GitHub Actions #46470446718)
+   Tag:        v2.1.0-polished (verified live HTTPS deployment via GitHub Actions CI + Deploy)
 
 3. Test Credentials
-   Not applicable — no authentication or login screen is implemented (static public zero-PII site,
-   following Slide 11 guidance against cosmetic login pages).
+   No login required — static public zero-PII website (omits cosmetic login screens per Slide 11).
 
-4. Supported Languages (Live Header Switcher)
-   - Kazakh (ҚАЗ / kk)
-   - Russian (РУС / ru)
-   - English (ENG / en)
-   - Japanese (日本語 / ja — optional 4th bonus language)
+4. Navigable Pages (4-Page Hash Routing via useRoute.ts)
+   - #/           Home (Editorial Hero, SVG Monogram, Motto Quote, 4 Quick Stats, 3 Explore Cards)
+   - #/journey    Journey (5 Color-Coded Timeline Chapters, Category Filter, Sort, Expandable Notes)
+   - #/portfolio  Portfolio (6 KBTU CSS Subjects with Zero Grades, Projects, Achievements, Future Plans)
+   - #/qa         Q&A & Privacy (4-Language Bounded Q&A Lab + Defense Simulation Modes + Privacy Statement)
 
-5. Known Limitations & Hosting Notes
-   - The "Ask About Bekzat" Q&A widget uses deterministic retrieval + a bounded mock advisory
-     adapter rather than a live cloud LLM API so zero API keys are exposed in browser JavaScript.
-   - Preferences (selected language and Light/Dark theme) are stored locally in browser
+5. Supported Languages (Instant Header Switcher — Preserves Active Route)
+   - Kazakh   (ҚАЗ / kk)
+   - Russian  (РУС / ru)
+   - English  (ENG / en)
+   - Japanese (日本語 / ja — 4th bonus language)
+
+6. Known Limitations & Hosting Notes
+   - The "Ask About Bekzat" Q&A widget uses deterministic Unicode/CJK retrieval + a bounded mock
+     advisory adapter rather than a live cloud LLM API so zero API keys are exposed in browser JS.
+   - UI preferences (selected language and Light/Dark theme) are stored locally in browser
      localStorage and do not sync across devices.
    - GitHub Pages serves the SPA at /se-tsis-autobiography/; for InfinityFree htdocs/ deployment,
-     run `npm run build:infinityfree` to generate relative-path ./assets/ with Apache .htaccess.
-   - Stage B manual peer user test by 1 classmate/friend is scheduled before final Dec 6 submission.
+     run `npm run build:infinityfree` (already built in dist-infinityfree/) for relative ./assets/
+     and Apache .htaccess (UTF-8 + HTTPS).
+   - Real peer usability test completed Dec 1, 2026 (Peer Tester A., anonymized); visual polish
+     defect PD-01 closed in commit 2c072b3 and verified in live Chromium (0 console errors, 0 404s,
+     0 horizontal overflow at 390x844 mobile viewport).

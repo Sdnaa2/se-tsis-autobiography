@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 280" width="920" height="280">
+
+  <style>
+    .title { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; font-size: 14px; fill: #1c1917; }
+    .sub { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; font-size: 11px; fill: #92400e; }
+    .lbl { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; font-size: 10.5px; fill: #1c1917; }
+    .txt { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 400; font-size: 9.5px; fill: #44403c; }
+    .mono { font-family: 'Liberation Mono', monospace; font-weight: 400; font-size: 8.8px; fill: #44403c; }
+    .box { rx: 8; ry: 8; stroke-width: 1.4; }
+    .arrow { stroke: #57534e; stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+    .darrow { stroke: #92400e; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; marker-end: url(#arrAmber); }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#57534e"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#92400e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="280" fill="#ffffff" stroke="#e7e5e4"/>
+  <text x="20" y="28" class="title">UML Diagram 1: System Context Diagram (01_context_diagram.puml)</text>
+
+  <rect x="24" y="62" width="175" height="66" class="box" fill="#fff8e7" stroke="#d97706"/>
+  <text x="38" y="88" class="lbl">Visitor / SE Evaluator</text>
+  <text x="38" y="106" class="txt">Desktop &amp; Mobile HTTPS</text>
+
+  <rect x="24" y="172" width="175" height="66" class="box" fill="#fff8e7" stroke="#d97706"/>
+  <text x="38" y="198" class="lbl">Author (Bekzat)</text>
+  <text x="38" y="216" class="txt">Git Commits &amp; Uploads</text>
+
+  <rect x="270" y="54" width="280" height="106" class="box" fill="#e8f8f5" stroke="#0d9488"/>
+  <text x="284" y="76" class="lbl">4-Page, 4-Language SPA</text>
+  <text x="284" y="95" class="txt">- Home / Journey / Portfolio / Q&amp;A</text>
+  <text x="284" y="112" class="txt">- KK / RU / EN / JA Live Switcher</text>
+  <text x="284" y="129" class="txt">- Deep-Frozen Data + Bounded Q&amp;A</text>
+  <text x="284" y="147" class="mono">Zero PII | Zero API Keys</text>
+
+  <rect x="270" y="186" width="280" height="60" class="box" fill="#f8fafc" stroke="#64748b"/>
+  <text x="284" y="209" class="lbl">Browser localStorage</text>
+  <text x="284" y="227" class="txt">Theme + Locale preferences only</text>
+
+  <rect x="615" y="54" width="280" height="192" class="box" fill="#eef2ff" stroke="#4f46e5"/>
+  <text x="630" y="76" class="lbl">Dual Static HTTPS Hosting &amp; CI</text>
+  <rect x="630" y="88" width="250" height="42" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="640" y="106" class="lbl">GitHub Actions CI/CD</text>
+  <text x="640" y="121" class="mono">45 tests | tsc | eslint | audit</text>
+  <rect x="630" y="140" width="250" height="42" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="640" y="158" class="lbl">GitHub Pages (HTTPS)</text>
+  <text x="640" y="173" class="mono">sdnaa2.github.io/se-tsis-...</text>
+  <rect x="630" y="192" width="250" height="42" rx="6" fill="#ffffff" stroke="#818cf8"/>
+  <text x="640" y="210" class="lbl">InfinityFree htdocs/ (HTTPS)</text>
+  <text x="640" y="225" class="mono">dist-infinityfree/ + .htaccess</text>
+
+  <path d="M 199 95 L 268 95" class="arrow"/>
+  <path d="M 410 160 L 410 184" class="arrow"/>
+  <path d="M 615 158 L 552 120" class="arrow"/>
+  <path d="M 199 218 L 226 218 L 226 264 L 584 264 L 584 214 L 613 214" class="darrow"/>
+</svg>

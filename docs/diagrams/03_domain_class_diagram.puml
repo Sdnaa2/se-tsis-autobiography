@@ -6,7 +6,14 @@ skinparam defaultFontSize 12
 skinparam roundCorner 8
 skinparam shadowing false
 
-title Personal Autobiography Website — 4-Language Domain & Contract Class Diagram (v2.0.0)
+title Personal Autobiography Website — 4-Page, 4-Language Domain & Contract Class Diagram (v2.1.0)
+
+enum PageRoute {
+  HOME
+  JOURNEY
+  PORTFOLIO
+  QA
+}
 
 enum Locale {
   KK

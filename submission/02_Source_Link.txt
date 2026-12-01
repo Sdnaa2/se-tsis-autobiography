@@ -1,30 +1,31 @@
 02_Source — Repository & Vibe Coding Platform Reference
 =======================================================
 
-Student: Kalenuly Bekzat (24B031047)
-Course:  Software Engineering (CSCI 202609), Fall 2026 — KBTU
-Task:    TSIS #01 — Vibe-Coded Personal Website
+Student:    Kalenuly Bekzat (24B031047)
+Course:     Software Engineering (CSCI 202609), Fall 2026 — KBTU
+Instructor: Jomart Aldamuratov
+Task:       TSIS #01 — Vibe-Coded Personal Website (4-Page, 4-Language Release)
 
 1. Public Git Repository (Complete Source Code)
    https://github.com/Sdnaa2/se-tsis-autobiography
-   Branch: main
-   Release Tags: v1.0.0-release -> v1.1.0-audited -> v2.0.0-stage-a
+   Branch:       main
+   Release Tags: v1.0.0-release -> v1.1.0-audited -> v2.0.0-stage-a -> v2.1.0-polished
 
 2. Vibe Coding Platform & AI Tooling Used
-   - Platform: Google Antigravity IDE (free local agentic IDE)
+   - Platform: Google Antigravity IDE
    - Models:   Gemini 4 Neon (High) & Gemini 4 Hydrogen (Medium)
-   - Policy:   Syllabus Level D (AI-Integrated with full disclosure)
+   - Policy:   Syllabus Level D (AI-Integrated with full verbatim disclosure)
 
 3. Included Repository Engineering Files
    - README.md                         (overview, setup, verification commands, doc index)
-   - AGENTS.md                         (scope, hard invariants, verification gates)
-   - LICENSE                           (MIT License + third-party inventory in docs/DESIGN_ARCHITECTURE.md)
+   - AGENTS.md                         (scope, hard invariants, trust boundaries, CI gates)
+   - LICENSE                           (MIT License + SPDX inventory in docs/DESIGN_ARCHITECTURE.md)
    - docs/SPEC.md                      (FR-01..FR-12, NFR-01..NFR-07, US-01..US-08 Given/When/Then)
-   - docs/CONTENT_PRIVACY_ETHICS.md    (4-language asset inventory, Public/Private/Omitted, ethics assessment)
-   - docs/DESIGN_ARCHITECTURE.md       (sitemap, desktop/mobile wireframes, trade-offs, licenses)
-   - docs/diagrams/*.puml              (4 editable PlantUML source files)
-   - docs/TEST_TRACEABILITY_REPORT.md  (AC -> Test -> Result matrix, 43 automated tests)
+   - docs/CONTENT_PRIVACY_ETHICS.md    (4-language asset inventory, Public/Private/Omitted, 5 risk vectors)
+   - docs/DESIGN_ARCHITECTURE.md       (4-page sitemap, wireframes, 4 trade-offs, SPDX license table)
+   - docs/diagrams/*.puml              (4 editable PlantUML source models + rendered SVGs/PNGs)
+   - docs/TEST_TRACEABILITY_REPORT.md  (17-row matrix, 45 automated tests, real Dec 1 Peer Tester A. log)
    - docs/SECURITY_REVIEW.md           (agentic review: 4 accepted, 1 corrected, 2 rejected)
-   - docs/AI_Evidence.md               (6 verbatim AI exchanges with evaluation)
-   - .github/workflows/ci.yml          (automated Vitest, tsc, ESLint, build, npm audit)
+   - docs/AI_Evidence.md               (7 exact verbatim prompts & complete structured responses)
+   - .github/workflows/ci.yml          (automated Vitest 45, tsc, ESLint, build, npm audit)
    - .github/workflows/deploy.yml      (automated GitHub Pages HTTPS deployment)

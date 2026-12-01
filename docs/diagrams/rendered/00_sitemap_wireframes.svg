@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440">
+
+  <style>
+    .title { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; font-size: 14px; fill: #1c1917; }
+    .sub { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; font-size: 11px; fill: #92400e; }
+    .lbl { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 700; font-size: 10.5px; fill: #1c1917; }
+    .txt { font-family: 'Liberation Sans', Arial, sans-serif; font-weight: 400; font-size: 9.5px; fill: #44403c; }
+    .mono { font-family: 'Liberation Mono', monospace; font-weight: 400; font-size: 8.8px; fill: #44403c; }
+    .box { rx: 8; ry: 8; stroke-width: 1.4; }
+    .arrow { stroke: #57534e; stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+    .darrow { stroke: #92400e; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; marker-end: url(#arrAmber); }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#57534e"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#92400e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="440" fill="#ffffff" stroke="#e7e5e4"/>
+  <text x="20" y="28" class="title">4-Page Sitemap &amp; Low-Fidelity Wireframes (Desktop 1280px &amp; Mobile 390px)</text>
+
+  <!-- Sitemap row -->
+  <rect x="20" y="44" width="880" height="96" class="box" fill="#faf5eb" stroke="#d97706"/>
+  <text x="34" y="64" class="sub">SITEMAP (Hash Router: useRoute.ts | Persistent KK / RU / EN / JA Switcher + Theme)</text>
+  <rect x="34" y="76" width="194" height="50" class="box" fill="#ffffff" stroke="#b45309"/>
+  <text x="46" y="96" class="lbl">#/  Home</text>
+  <text x="46" y="113" class="txt">Hero, Monogram, Stats, Cards</text>
+
+  <rect x="254" y="76" width="194" height="50" class="box" fill="#ffffff" stroke="#d97706"/>
+  <text x="266" y="96" class="lbl">#/journey  Journey</text>
+  <text x="266" y="113" class="txt">5 Chapters, Filter, Sort, Notes</text>
+
+  <rect x="474" y="76" width="198" height="50" class="box" fill="#ffffff" stroke="#059669"/>
+  <text x="486" y="96" class="lbl">#/portfolio  Portfolio</text>
+  <text x="486" y="113" class="txt">6 KBTU Courses, Projects, Plans</text>
+
+  <rect x="698" y="76" width="190" height="50" class="box" fill="#ffffff" stroke="#0284c7"/>
+  <text x="710" y="96" class="lbl">#/qa  Q&amp;A &amp; Privacy</text>
+  <text x="710" y="113" class="txt">Bounded Q&amp;A Lab, Privacy</text>
+
+  <path d="M 228 101 L 252 101" class="arrow"/>
+  <path d="M 448 101 L 472 101" class="arrow"/>
+  <path d="M 672 101 L 696 101" class="arrow"/>
+
+  <!-- Desktop Wireframe -->
+  <text x="20" y="164" class="sub">DESKTOP WIREFRAME (max-w-4xl Centered Editorial Studio)</text>
+  <rect x="20" y="174" width="570" height="248" class="box" fill="#f8fafc" stroke="#a8a29e"/>
+  <rect x="32" y="184" width="546" height="38" rx="4" fill="#ffffff" stroke="#d6d3d1"/>
+  <text x="42" y="199" class="lbl">Kalenuly Bekzat</text>
+  <text x="368" y="199" class="mono">[KK|RU|EN|JA]  [Light/Dark]</text>
+  <text x="42" y="214" class="mono">[Home]   Journey   Portfolio   Q&amp;A &amp; Privacy</text>
+
+  <rect x="32" y="230" width="546" height="84" rx="6" fill="#ffffff" stroke="#d6d3d1"/>
+  <rect x="44" y="240" width="44" height="44" rx="8" fill="#1c1917" stroke="#f59e0b"/>
+  <text x="55" y="267" font-family="Liberation Serif, Georgia, serif" font-size="15" font-weight="700" fill="#fbbf24">KB</text>
+  <text x="100" y="254" class="lbl">KALENULY BEKZAT — Editorial Hero + Personal Motto</text>
+  <text x="100" y="270" class="txt">NIS Kyzylorda to KBTU CSS Year 3 | Contact Email &amp; GitHub Link</text>
+  <rect x="44" y="290" width="124" height="16" rx="3" fill="#faf5eb" stroke="#e7e5e4"/>
+  <rect x="176" y="290" width="124" height="16" rx="3" fill="#faf5eb" stroke="#e7e5e4"/>
+  <rect x="308" y="290" width="124" height="16" rx="3" fill="#faf5eb" stroke="#e7e5e4"/>
+  <rect x="440" y="290" width="126" height="16" rx="3" fill="#faf5eb" stroke="#e7e5e4"/>
+  <text x="64" y="301" class="mono">NIS - KBTU</text>
+  <text x="196" y="301" class="mono">4 Languages</text>
+  <text x="330" y="301" class="mono">6 Subjects</text>
+  <text x="472" y="301" class="mono">Zero PII</text>
+
+  <rect x="32" y="322" width="268" height="42" rx="6" fill="#ffffff" stroke="#d6d3d1"/>
+  <text x="44" y="340" class="lbl">Languages &amp; Backend Focus</text>
+  <text x="44" y="355" class="txt">Kazakh / Russian / English (C1)</text>
+  <rect x="310" y="322" width="268" height="42" rx="6" fill="#ffffff" stroke="#d6d3d1"/>
+  <text x="322" y="340" class="lbl">Interests &amp; Core Values</text>
+  <text x="322" y="355" class="txt">Anime, Manga, Light Novels, Music</text>
+
+  <rect x="32" y="372" width="174" height="38" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="46" y="395" class="mono">Explore -&gt; Journey</text>
+  <rect x="218" y="372" width="174" height="38" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="230" y="395" class="mono">Explore -&gt; Portfolio</text>
+  <rect x="404" y="372" width="174" height="38" rx="6" fill="#f0f9ff" stroke="#0ea5e9"/>
+  <text x="420" y="395" class="mono">Explore -&gt; Q&amp;A Lab</text>
+
+  <!-- Mobile Wireframe -->
+  <text x="615" y="164" class="sub">MOBILE WIREFRAME (390px)</text>
+  <rect x="615" y="174" width="285" height="248" class="box" fill="#f8fafc" stroke="#a8a29e"/>
+  <rect x="627" y="184" width="261" height="48" rx="4" fill="#ffffff" stroke="#d6d3d1"/>
+  <text x="637" y="199" class="lbl">Kalenuly Bekzat</text>
+  <text x="637" y="213" class="mono">[KK|RU|EN|JA]  [Theme]</text>
+  <text x="637" y="226" class="mono">Home | Journey | Portfolio | Q&amp;A</text>
+
+  <rect x="627" y="240" width="261" height="76" rx="6" fill="#ffffff" stroke="#d6d3d1"/>
+  <text x="637" y="258" class="lbl">[KB] Hero &amp; Bio Summary</text>
+  <text x="637" y="274" class="txt">Single-column stacked cards</text>
+  <text x="637" y="290" class="mono">2x2 Quick Stats Grid</text>
+  <text x="637" y="305" class="txt">Zero horizontal overflow (390px)</text>
+
+  <rect x="627" y="324" width="261" height="42" rx="6" fill="#ffffff" stroke="#d6d3d1"/>
+  <text x="637" y="342" class="lbl">Languages / Interests Stack</text>
+  <text x="637" y="357" class="txt">Full-width touch targets</text>
+
+  <rect x="627" y="374" width="261" height="36" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="637" y="396" class="mono">Stacked Explore Cards (1-col)</text>
+</svg>

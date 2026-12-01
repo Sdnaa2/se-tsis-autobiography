@@ -1,0 +1,41 @@
+=======================================================================
+EXACT GMAIL SUBMISSION TEMPLATE — PROF. ALDAMURATOV (SLIDES 51–54)
+=======================================================================
+
+TO:      kibo.kz.contact.01@gmail.com
+CC:      [LEAVE COMPLETELY EMPTY — DO NOT CC z.aldamuratov@kbtu.kz!]
+SUBJECT: Software Engineering - TSIS #01 - Kalenuly Bekzat
+
+ATTACHMENTS (EXACTLY 3 FILES from submission/ — NO 05_presentation.pptx!):
+  1. 01_Report.pdf
+  2. 03_AI_Evidence.pdf
+  3. 04_Demo.txt
+
+(Note: 02_Source is provided directly via the public GitHub repository link below,
+per Slide 43: "02_Source or repository link: complete source, README, repository
+instructions, diagram source and license information".)
+
+------------------------ COPY BODY BELOW ------------------------------
+
+Hello,
+
+Please find attached my completed Software Engineering TSIS #01 submission package ("Vibe-Coded Personal Website") for Kalenuly Bekzat (24B031047).
+
+1. Live Public HTTPS Website (04_Demo.txt)
+- InfinityFree HTTPS URL: [PASTE YOUR https://24B031047.freedev.app/ URL AFTER UPLOAD]
+- GitHub Pages HTTPS Mirror: https://sdnaa2.github.io/se-tsis-autobiography/
+- Supported Languages: Kazakh (ҚАЗ), Russian (РУС), English (ENG), and Japanese (日本語)
+- Architecture: 4 navigable pages (Home, Journey, Portfolio, Q&A & Privacy) with desktop & mobile responsiveness and Light/Dark theme persistence.
+
+2. Source Code Repository (02_Source)
+- Public GitHub Repository: https://github.com/Sdnaa2/se-tsis-autobiography
+- Includes: complete source code, README.md, AGENTS.md, LICENSE (MIT + third-party inventory), 4 editable PlantUML diagrams (docs/diagrams/*.puml), 45 automated Vitest tests, and GitHub Actions CI/CD.
+- Vibe Coding Platform & Models Used: Google Antigravity IDE (Gemini 4 Neon High & Gemini 4 Hydrogen Medium), disclosed under Level D AI policy.
+
+3. Attached Files
+- 01_Report.pdf (Requirements, Agile plan, Content/Privacy/Ethics, Sitemap/Wireframes/UML, Traceability Matrix, Automated + Real Manual Peer Test Evidence, Live Launch Screenshots, and 400-600 Word Reflection)
+- 03_AI_Evidence.pdf (Exact verbatim prompts and complete responses for 7 meaningful AI exchanges + evaluation of accepted, corrected, and rejected review suggestions)
+- 04_Demo.txt (Public HTTPS URL, final commit hash, zero-login note, and known limitations)
+
+Best regards,
+Kalenuly Bekzat (24B031047)

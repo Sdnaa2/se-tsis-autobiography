@@ -6,18 +6,18 @@ skinparam defaultFontSize 12
 skinparam roundCorner 8
 skinparam shadowing false
 
-title Personal Autobiography Website — System Context Diagram (v2.0.0)
+title Personal Autobiography Website — System Context Diagram (v2.1.0)
 
 actor "Visitor / SE Instructor\n(Evaluator)" as Visitor
 actor "Site Owner / Author\n(Kalenuly Bekzat)" as Author
 
-rectangle "4-Language Autobiography SPA\n(React + TypeScript + Vite)\n\n- KK / RU / EN / JA Live Switcher\n- Editorial Profile, Timeline & Courses\n- Projects, Plans & Privacy Statement\n- Bounded 'Ask About Bekzat' Q&A" as SPA #E8F8F5
+rectangle "4-Page, 4-Language Autobiography SPA\n(React + TypeScript + Vite)\n\n- Hash Routing: #/, #/journey, #/portfolio, #/qa\n- KK / RU / EN / JA Live Switcher\n- Editorial Profile, Timeline & Courses\n- Projects, Plans & Privacy Statement\n- Bounded 'Ask About Bekzat' Q&A" as SPA #E8F8F5
 
 database "Browser localStorage\n(Theme & Language Only;\nZero PII Stored)" as LocalStorage #F8FAFC
 
 cloud "Static HTTPS Hosting" as Hosting #EEF2FF {
   component "GitHub Repository\n(Source, SPEC, PlantUML,\nAGENTS.md, LICENSE, Tests)" as Repo
-  component "GitHub Actions CI/CD\n(Vitest 43, tsc, ESLint,\nBuild, npm audit)" as CI
+  component "GitHub Actions CI/CD\n(Vitest 45, tsc, ESLint,\nBuild, npm audit)" as CI
   component "GitHub Pages\n(Primary HTTPS Host)" as Pages
   component "InfinityFree htdocs/\n(Optional Free Subdomain\nvia build:infinityfree)" as InfinityFree
 }

@@ -9,7 +9,7 @@
 
 | Asset / Content Block | Languages Covered | Source / Author | Owner & License | Verification Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Profile & Biography Narrative** (`src/data/biography.ts`) | `kk`, `ru`, `en`, `ja` | Written from Bekzat's real facts (`Kyzylorda`, `NIS`, `KBTU CSS`); AI-assisted translation drafting | Kalenuly Bekzat (Original) | Automated 4-locale parity pass; awaiting final human `kk`/`ru` sign-off in Stage B |
+| **Profile & Biography Narrative** (`src/data/biography.ts`) | `kk`, `ru`, `en`, `ja` | Written from Bekzat's real facts (`Kyzylorda`, `NIS`, `KBTU CSS`); AI-assisted translation drafting | Kalenuly Bekzat (Original) | Automated 4-locale parity pass + verified in Dec 1 peer review (`Peer Tester A.`) |
 | **Original Monogram Emblem SVG** (`HeroBio.tsx`) & Favicon (`index.html`) | Localized `aria-label` (`kk`, `ru`, `en`, `ja`) | Custom inline geometric SVG (`KB · KBTU · CSS`) | Kalenuly Bekzat (MIT, 100% original) | Verified zero third-party copyright risk |
 | **UI Icons** (`BookOpen`, `Globe`, `Sun`, `Moon`, `Mail`, etc.) | Decorative (`aria-hidden="true"`) | `lucide-react` v0.460.0 | Lucide Contributors (ISC License) | Licensed, minimal tree-shaken imports |
 | **Typography Fonts** (`Inter`, `Newsreader`, `JetBrains Mono`, `Noto Sans JP`) | Latin, Kazakh/Russian Cyrillic, Japanese Kana/Kanji | Google Fonts CDN with system fallbacks | SIL Open Font License 1.1 | UTF-8 verified |

@@ -2,25 +2,25 @@
 
 ---
 
-## 1. Sitemap & Navigation Structure
+## 1. Sitemap & 4-Page Navigation Structure (`useRoute.ts`)
 
-Because the autobiography is a single-page editorial narrative with instant 4-language switching (`KK / RU / EN / JA`), every section is reachable via sticky top-level anchor links (`scroll-mt-28`) without page reloads or lost context:
+The site is organized into **4 dedicated hash-routed pages** (`#/`, `#/journey`, `#/portfolio`, `#/qa`) with instant 4-language switching (`KK / RU / EN / JA`) that preserves the active route and updates both `<html lang>` and page-specific `<title>` without server-side 404s on GitHub Pages or InfinityFree:
 
 ```text
-/ (index.html — SPA Root)
-├── Sticky Header
-│   ├── Brand Anchor (#top)
+/ (index.html — 4-Page Hash-Routed SPA)
+├── Sticky Header (Active-Page Pill Navigation with aria-current="page")
+│   ├── Brand Link (#/)
 │   ├── Language Switcher [ҚАЗ | РУС | ENG | 日本語]  ──► updates <html lang>, <title>, localStorage
 │   ├── Theme Toggle [Dark | Light]                   ──► updates <html class="dark">, localStorage
-│   └── Section Nav: Timeline | Courses | Plans | Ask Q&A | Privacy
-├── #top         HeroBio (SVG Monogram, Summary, Quote, Languages, Interests, Contact)
-├── #timeline    TimelineSection (Category Filter + Asc/Desc Sort + Expandable Chapters)
-├── #courses     CoursesPortfolioSection (6 KBTU CSS Subjects, Zero Grades)
-├── #plans       PlansAchievementsSection (Projects, Achievements, Future Plans)
-├── #ask-bekzat  AskBekzatWidget (4-Lang Bounded Q&A + Defense Simulation Modes)
-├── #privacy     PrivacyStatementSection (Published vs. Omitted + Zero-Tracker Notice)
-└── Footer       Academic Attribution & Level D Transparency Note
+│   └── 4-Page Nav: [Home #/] | [Journey #/journey] | [Portfolio #/portfolio] | [Q&A & Privacy #/qa]
+├── Page 1: #/           Home (HeroBio: Gradient SVG Monogram, Quote, 4 Quick-Stats, Languages/Interests, 3 Explore Cards)
+├── Page 2: #/journey    Journey (TimelineSection: Color-Coded Category Accents, Filter + Sort + Expandable Notes)
+├── Page 3: #/portfolio  Portfolio (CoursesPortfolioSection: 6 KBTU Subjects, Zero Grades + PlansAchievementsSection)
+├── Page 4: #/qa         Q&A & Privacy (AskBekzatWidget: 4-Lang Bounded Q&A + PrivacyStatementSection)
+└── Footer               Academic Attribution & Level D Transparency Note
 ```
+
+*Visual Sitemap & Wireframe SVG:* `docs/diagrams/rendered/00_sitemap_wireframes.svg` (embedded directly into `submission/01_Report.pdf`).
 
 ---
 
@@ -87,11 +87,12 @@ Because the autobiography is a single-page editorial narrative with instant 4-la
 
 ---
 
-## 3. Architecture, Language-Switching & Storage Mechanism
-- **Layered Separation:** Presentation (`src/components/`) is strictly decoupled from state hooks (`src/hooks/useLanguage.ts`, `useTheme.ts`), immutable data (`src/data/biography.ts`), pure deterministic utilities (`timelineFilter.ts`, `biographySearch.ts`), and the bounded advisory pipeline (`inputGuard.ts` → `bioAssistant.ts` → `outputGuard.ts`).
-- **4-Language Switching Mechanism:** `useLanguage()` holds `Locale` (`kk` | `ru` | `en` | `ja`), persists selection to `localStorage['bekzat-bio-lang']`, updates `document.documentElement.lang` and `document.title` via `useEffect`, and passes the active `locale` + typed dictionary `UI_TRANSLATIONS[locale]` down to all components and Q&A utilities. All content stays in memory for instant `< 5 ms` switching without reloading or losing scroll state.
+## 3. Architecture, 4-Page Routing, Language-Switching & Storage Mechanism
+- **Layered Separation:** Presentation (`src/components/`) is strictly decoupled from state hooks (`src/hooks/useRoute.ts`, `useLanguage.ts`, `useTheme.ts`), immutable data (`src/data/biography.ts`), pure deterministic utilities (`timelineFilter.ts`, `biographySearch.ts`), and the bounded advisory pipeline (`inputGuard.ts` → `bioAssistant.ts` → `outputGuard.ts`).
+- **4-Page Hash Routing (`useRoute.ts`):** Maps `#/`, `#/journey`, `#/portfolio`, and `#/qa` cleanly across static hosts (GitHub Pages & InfinityFree) with browser Back/Forward support, active-page `aria-current="page"` indicator, smooth scroll-to-top, and automatic `<title>` updates per page + locale.
+- **4-Language Switching Mechanism:** `useLanguage()` holds `Locale` (`kk` | `ru` | `en` | `ja`), persists selection to `localStorage['bekzat-bio-lang']`, updates `document.documentElement.lang` and page-specific `document.title` via `useEffect`, and passes the active `locale` + typed dictionary `UI_TRANSLATIONS[locale]` down to all components and Q&A utilities. All content stays in memory for instant `< 5 ms` switching without reloading or losing active route.
 - **Storage Approach:** Static client-side SPA with zero backend database. Only two non-PII UI preferences are stored in `localStorage` (`bekzat-bio-theme` and `bekzat-bio-lang`), wrapped in `try/catch` for restricted privacy browsers.
-- **UML Source Diagrams (Editable PlantUML):** See `docs/diagrams/01_context_diagram.puml`, `02_component_architecture.puml`, `03_domain_class_diagram.puml`, and `04_qa_sequence_diagram.puml`.
+- **UML Source & Rendered Diagrams:** Editable PlantUML sources in `docs/diagrams/01..04_*.puml` and print-crisp rendered SVGs in `docs/diagrams/rendered/00..04_*.svg`.
 
 ---
 
@@ -99,9 +100,10 @@ Because the autobiography is a single-page editorial narrative with instant 4-la
 
 | # | Decision | Alternatives Considered | Trade-Off & Rationale |
 | :---: | :--- | :--- | :--- |
-| **DD-1** | **In-Memory Typed 4-Locale Dictionaries (`src/i18n/` + `src/data/biography.ts`)** | Separate HTML pages (`/kk/`, `/ru/`, `/en/`) or heavy `i18next` JSON fetches | **Trade-off:** Slightly larger initial JS bundle (~59 KB gzipped total) vs. separate HTML pages. **Win:** TypeScript compile-time enforcement guarantees zero missing keys across all 4 languages, instant `< 5 ms` language switching without losing scroll/filter state, and effortless automated parity testing. |
-| **DD-2** | **Deterministic + Bounded Mock Advisory Adapter (Zero Client API Keys)** | Calling a live cloud LLM API directly from browser JS (`@google/genai`) or hosting a paid Node backend | **Trade-off:** Responses are concise grounded summaries rather than open-ended generative prose. **Win:** Eliminates API-key leakage, CORS/quota failures during live defense, paid hosting costs, and third-party data transfer while still proving real input/output trust boundaries & prompt-injection defense. |
-| **DD-3** | **Dual Static Build Config (`GitHub Pages` + `InfinityFree htdocs/`)** | Single hardcoded root path `/` | **Trade-off:** Adds `VITE_BASE_PATH` resolution in `vite.config.ts` and a second build script. **Win:** Supports automated GitHub Actions Pages CI (`/se-tsis-autobiography/`) AND zero-config relative-path `./` upload to InfinityFree `htdocs/` with Apache UTF-8 + HTTPS `.htaccess`. |
+| **DD-1** | **In-Memory Typed 4-Locale Dictionaries (`src/i18n/` + `src/data/biography.ts`)** | Separate HTML pages (`/kk/`, `/ru/`, `/en/`) or heavy `i18next` JSON fetches | **Trade-off:** Slightly larger initial JS bundle (~62 KB gzipped total) vs. separate HTML pages. **Win:** TypeScript compile-time enforcement guarantees zero missing keys across all 4 languages, instant `< 5 ms` language switching without losing active route, and effortless automated parity testing. |
+| **DD-2** | **4-Page Hash Routing (`useRoute.ts`: `#/`, `#/journey`, `#/portfolio`, `#/qa`)** | Single long scroll page or HTML5 History API (`pushState`) | **Trade-off:** URLs include a `#/` fragment. **Win:** Eliminates long-page clutter (closing Dec 1 Peer Defect `PD-01`), supports browser Back/Forward and direct page links, and guarantees **zero HTTP 404 errors on refresh** across both GitHub Pages and InfinityFree without server rewrite rules. |
+| **DD-3** | **Deterministic + Bounded Mock Advisory Adapter (Zero Client API Keys)** | Calling a live cloud LLM API directly from browser JS (`@google/genai`) or hosting a paid Node backend | **Trade-off:** Responses are concise grounded summaries rather than open-ended generative prose. **Win:** Eliminates API-key leakage, CORS/quota failures during live defense, paid hosting costs, and third-party data transfer while still proving real input/output trust boundaries & prompt-injection defense. |
+| **DD-4** | **Dual Static Build Config (`GitHub Pages` + `InfinityFree htdocs/`)** | Single hardcoded root path `/` | **Trade-off:** Adds `VITE_BASE_PATH` resolution in `vite.config.ts` and a second build script. **Win:** Supports automated GitHub Actions Pages CI (`/se-tsis-autobiography/`) AND zero-config relative-path `./` upload to InfinityFree `htdocs/` with Apache UTF-8 + HTTPS `.htaccess`. |
 
 ---
 

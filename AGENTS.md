@@ -12,7 +12,7 @@
 - `docs/DESIGN_ARCHITECTURE.md` — Sitemap, desktop/mobile wireframes, language-switching/storage design, trade-offs, third-party licenses.
 - `docs/TEST_TRACEABILITY_REPORT.md` & `docs/PEER_TEST_PROTOCOL.md` — AC-to-test matrix & manual peer testing checklist.
 - `docs/diagrams/*.puml` — Editable PlantUML Context, Component, Class, and Q&A Sequence models.
-- `src/i18n/` (`types.ts`, `translations.ts`) & `src/hooks/useLanguage.ts` — 4-language (`kk`, `ru`, `en`, `ja`) i18n core syncing `<html lang>` and `<title>`.
+- `src/i18n/` (`types.ts`, `translations.ts`) & `src/hooks/` (`useRoute.ts`, `useLanguage.ts`, `useTheme.ts`) — 4-page hash routing (`#/`, `#/journey`, `#/portfolio`, `#/qa`) + 4-language (`kk`, `ru`, `en`, `ja`) i18n core syncing `<html lang>` and page-specific `<title>`.
 - `src/data/biography.ts` — **Single authoritative 4-language biography dataset** (deep-frozen `readonly`).
 - `src/utils/` — `timelineFilter.ts`, `biographySearch.ts` (Unicode + CJK-safe), `inputGuard.ts` (4-lang prompt-injection/XSS), `outputGuard.ts` (`<=320` chars, `<=3` sentences EN/JA, fallback), `bioAssistant.ts`.
 - `src/components/` — `ErrorBoundary`, `Header`, `HeroBio` (original SVG monogram), `TimelineSection`, `CoursesPortfolioSection`, `PlansAchievementsSection`, `AskBekzatWidget`, `PrivacyStatementSection`, `Footer`.
@@ -30,7 +30,7 @@
 
 ## 3. Mandatory Verification Gate (Run Before Every Commit / PR)
 ```bash
-npm run verify                             # vitest (43 tests) + tsc --noEmit + eslint . + vite build
+npm run verify                             # vitest (45 tests) + tsc --noEmit + eslint . + vite build
 npm run build:infinityfree                 # verify relative-path InfinityFree htdocs/ bundle + .htaccess
 npm audit --omit=dev --audit-level=high    # 0 high/critical production vulnerabilities
 ```

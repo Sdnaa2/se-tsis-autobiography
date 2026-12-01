@@ -6,20 +6,21 @@ skinparam defaultFontSize 12
 skinparam roundCorner 8
 skinparam shadowing false
 
-title Personal Autobiography Website — 4-Language Component Architecture & Trust Boundaries (v2.0.0)
+title Personal Autobiography Website — 4-Page, 4-Language Component Architecture & Trust Boundaries (v2.1.0)
 
 package "Presentation Layer (src/components/)" #F8FAFC {
-  [App & ErrorBoundary] as Shell
-  [Header\n(KK|RU|EN|JA Switcher + Theme)] as Header
-  [HeroBio\n(Original SVG Monogram + Bio)] as Hero
-  [TimelineSection] as Timeline
+  [App & ErrorBoundary\n(4-Page Route Switch)] as Shell
+  [Header\n(4-Page Pills + KK|RU|EN|JA + Theme)] as Header
+  [HeroBio\n(SVG Monogram + Quick Stats + Explore Cards)] as Hero
+  [TimelineSection\n(Color-Coded Chapters)] as Timeline
   [CoursesPortfolioSection] as Courses
   [PlansAchievementsSection] as Plans
   [AskBekzatWidget\n(Advisory Panel + Demo Modes)] as QAWidget
   [PrivacyStatementSection & Footer] as Privacy
 }
 
-package "Browser State & i18n Layer (src/hooks/ & src/i18n/)" #FFF8E7 {
+package "Browser State, Routing & i18n Layer (src/hooks/ & src/i18n/)" #FFF8E7 {
+  [useRoute\n(#/, #/journey, #/portfolio, #/qa)] as RouteHook
   [useLanguage\n(localStorage + <html lang> + <title>)] as LangHook
   [useTheme\n(localStorage + prefers-color-scheme)] as ThemeHook
   [UI_TRANSLATIONS\n(Typed KK/RU/EN/JA Dictionaries)] as Dicts
@@ -45,6 +46,7 @@ Shell --> Plans
 Shell --> QAWidget
 Shell --> Privacy
 
+Shell --> RouteHook
 Shell --> LangHook
 Shell --> ThemeHook
 LangHook --> Dicts
