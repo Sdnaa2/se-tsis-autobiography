@@ -46,12 +46,12 @@ export function AskBekzatWidget({ locale, t }: AskBekzatWidgetProps) {
               <Bot className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{t.qaEyebrow}</span>
             </div>
-            <h2
+            <h1
               id="qa-heading"
-              className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-stone-900 dark:text-stone-50"
+              className="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-stone-900 dark:text-stone-50"
             >
               {t.qaHeading}
-            </h2>
+            </h1>
             <p className="mt-1 text-sm text-stone-700 dark:text-stone-300">
               {t.qaSubtitle}
             </p>

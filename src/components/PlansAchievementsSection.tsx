@@ -21,7 +21,7 @@ export function PlansAchievementsSection({
     <section
       id="plans"
       aria-labelledby="plans-heading"
-      className="editorial-reveal scroll-mt-28 border-b border-stone-200 dark:border-stone-800 py-12"
+      className="editorial-reveal py-12"
     >
       <p className="font-mono text-xs uppercase tracking-wider text-amber-800 dark:text-amber-400">
         {t.plansEyebrow}

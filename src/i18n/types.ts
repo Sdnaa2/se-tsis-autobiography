@@ -12,22 +12,37 @@ export interface LocaleOption {
   readonly nativeLabel: string;
 }
 
+export interface StatTile {
+  readonly value: string;
+  readonly label: string;
+}
+
+export interface ExploreCardCopy {
+  readonly title: string;
+  readonly subtitle: string;
+  readonly cta: string;
+}
+
 export interface UITranslations {
   readonly pageTitle: string;
   readonly skipToContent: string;
   readonly primaryNavLabel: string;
   readonly languageGroupLabel: string;
-  readonly navTimeline: string;
-  readonly navCourses: string;
-  readonly navPlans: string;
-  readonly navQA: string;
-  readonly navPrivacy: string;
+  readonly navHome: string;
+  readonly navJourney: string;
+  readonly navPortfolio: string;
+  readonly navQAPrivacy: string;
   readonly themeDarkLabel: string;
   readonly themeLightLabel: string;
   readonly switchToDarkAria: string;
   readonly switchToLightAria: string;
   readonly heroBadge: string;
   readonly avatarAriaLabel: string;
+  readonly quickStats: readonly StatTile[];
+  readonly exploreHeading: string;
+  readonly exploreJourney: ExploreCardCopy;
+  readonly explorePortfolio: ExploreCardCopy;
+  readonly exploreQA: ExploreCardCopy;
   readonly languagesHeading: string;
   readonly focusLabel: string;
   readonly interestsHeading: string;

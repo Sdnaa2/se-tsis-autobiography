@@ -7,42 +7,65 @@ function ExplodingChild(): JSX.Element {
   throw new Error('Boom');
 }
 
-describe('App 4-language editorial UI, sections & trust boundaries', () => {
-  it('renders Hero, SVG monogram, Timeline, Courses, Plans, Privacy Statement, and clean Footer', () => {
+describe('App 4-page routing, 4-language editorial UI & trust boundaries', () => {
+  it('renders Home page with Hero, SVG monogram, 4 quick-stats, Explore cards, and clean Footer', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Kalenuly Bekzat' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /monogram emblem/i })).toBeInTheDocument();
+    expect(screen.getByText('NIS → KBTU')).toBeInTheDocument();
+    expect(screen.getByText('Explore Chapters')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByText(/CSCI 202609/)).not.toHaveTextContent('`CSCI 202609`');
+  });
+
+  it('navigates across all 4 main pages (Home -> Journey -> Portfolio -> Q&A & Privacy) and updates document.title', () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('link', { name: 'Journey' }));
+    expect(screen.getByRole('heading', { name: /Chapters & Milestones/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Journey' })).toHaveAttribute('aria-current', 'page');
+    expect(document.title).toContain('Journey');
+
+    fireEvent.click(screen.getByRole('link', { name: 'Portfolio' }));
     expect(screen.getByRole('heading', { name: /KBTU Coursework & Foundations/i })).toBeInTheDocument();
     expect(screen.getByText('CSCI 202609')).toBeInTheDocument();
     expect(screen.getByText('CSCI 1209')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Projects, Achievements & Future Plans/i })).toBeInTheDocument();
+    expect(document.title).toContain('Portfolio');
+
+    fireEvent.click(screen.getByRole('link', { name: 'Q&A & Privacy' }));
+    expect(screen.getByRole('heading', { name: /Ask About Bekzat/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Public Privacy Statement/i })).toBeInTheDocument();
-    expect(screen.getByText(/CSCI 202609.*TSIS Project/)).not.toHaveTextContent('`CSCI 202609`');
+    expect(document.title).toContain('Q&A & Privacy');
   });
 
-  it('switches live across Kazakh (kk), Russian (ru), Japanese (ja), and English (en) while updating <html lang> and <title>', () => {
+  it('switches languages seamlessly on subpages without losing the active page (Slide 26)', () => {
     render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Portfolio' }));
+    expect(screen.getByRole('heading', { name: /KBTU Coursework/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Қазақша' }));
     expect(document.documentElement.lang).toBe('kk');
-    expect(document.title).toContain('Қаленұлы Бекзат');
     expect(window.localStorage.getItem('bekzat-bio-lang')).toBe('kk');
-    expect(screen.getByRole('heading', { name: 'Қаленұлы Бекзат' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /Құпиялылық туралы мәлімдеме/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /ҚБТУ-да оқыған пәндерім/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Русский' }));
     expect(document.documentElement.lang).toBe('ru');
-    expect(document.title).toContain('Каленулы Бекзат');
-    expect(screen.getByRole('heading', { name: 'Каленулы Бекзат' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Изучаемые дисциплины в КБТУ/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: '日本語' }));
     expect(document.documentElement.lang).toBe('ja');
-    expect(document.title).toContain('カレヌリ・ベクザット');
-    expect(screen.getByRole('heading', { name: 'カレヌリ・ベクザット' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /KBTUでの履修科目と基礎/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'English' }));
     expect(document.documentElement.lang).toBe('en');
-    expect(screen.getByRole('heading', { name: 'Kalenuly Bekzat' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /KBTU Coursework/i })).toBeInTheDocument();
+  });
+
+  it('navigates from Home Explore cards directly to subpages', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: /Open Journey/i }));
+    expect(screen.getByRole('heading', { name: /Chapters & Milestones/i })).toBeInTheDocument();
   });
 
   it('toggles Light and Dark theme and persists to localStorage (TC-05)', () => {
@@ -54,8 +77,10 @@ describe('App 4-language editorial UI, sections & trust boundaries', () => {
     expect(window.localStorage.getItem('bekzat-bio-theme')).toBe('dark');
   });
 
-  it('filters timeline categories, reverses order, and expands/collapses chapter notes (TC-04)', () => {
+  it('filters timeline categories, reverses order, and expands/collapses chapter notes on Journey page', () => {
     render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Journey' }));
+
     fireEvent.click(screen.getByRole('button', { name: /oldest → newest/i }));
     expect(screen.getByRole('button', { name: /newest → oldest/i })).toBeInTheDocument();
 
@@ -69,8 +94,10 @@ describe('App 4-language editorial UI, sections & trust boundaries', () => {
     expect(screen.getByRole('button', { name: /hide notes/i })).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('renders distinct Advisory vs Deterministic Fallback badges in Q&A (TC-13)', () => {
+  it('renders distinct Advisory vs Deterministic Fallback badges on Q&A page (TC-13)', () => {
     render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Q&A & Privacy' }));
+
     const input = screen.getByLabelText(/ask a question about bekzat/i);
     const submit = screen.getByRole('button', { name: /^ask$/i });
 
@@ -85,8 +112,9 @@ describe('App 4-language editorial UI, sections & trust boundaries', () => {
     expect(screen.getByTestId('qa-provenance-badge')).toHaveTextContent(/Safe Deterministic Fallback/i);
   });
 
-  it('runs localized Q&A starter queries after switching to Kazakh', () => {
+  it('runs localized Kazakh Q&A starter query on Q&A page', () => {
     render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Q&A & Privacy' }));
     fireEvent.click(screen.getByRole('button', { name: 'Қазақша' }));
     fireEvent.click(
       screen.getByRole('button', {
@@ -98,6 +126,8 @@ describe('App 4-language editorial UI, sections & trust boundaries', () => {
 
   it('displays Input Guard rejection for prompt injection and >200-char inputs in DOM', () => {
     render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Q&A & Privacy' }));
+
     const input = screen.getByLabelText(/ask a question about bekzat/i);
     const submit = screen.getByRole('button', { name: /^ask$/i });
 

@@ -14,7 +14,16 @@ describe('4-language i18n parity & privacy invariants (Task #02 & #05)', () => {
         if (Array.isArray(value)) {
           expect(value.length, `${locale}.${key} empty array`).toBeGreaterThan(0);
           for (const entry of value) {
-            expect(entry.trim().length, `${locale}.${key} blank item`).toBeGreaterThan(0);
+            if (typeof entry === 'string') {
+              expect(entry.trim().length, `${locale}.${key} blank item`).toBeGreaterThan(0);
+            } else {
+              expect(entry.value.trim().length).toBeGreaterThan(0);
+              expect(entry.label.trim().length).toBeGreaterThan(0);
+            }
+          }
+        } else if (typeof value === 'object' && value !== null) {
+          for (const sub of Object.values(value as Record<string, string>)) {
+            expect(sub.trim().length, `${locale}.${key} blank sub-field`).toBeGreaterThan(0);
           }
         } else {
           expect(
