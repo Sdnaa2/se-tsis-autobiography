@@ -6,8 +6,8 @@ Course:     Software Engineering (CSCI 202609), Fall 2026 — KBTU
 Instructor: Jomart Aldamuratov
 
 1. Public HTTPS URL(s)
-   Primary (GitHub Pages):  https://sdnaa2.github.io/se-tsis-autobiography/
-   InfinityFree Mirror:     [PENDING PHASE 2 UPLOAD — upload dist-infinityfree/* to htdocs/ at e.g. https://24B031047.freedev.app/]
+   Primary (InfinityFree):  https://24b031047.freedev.app/
+   Mirror (GitHub Pages):   https://sdnaa2.github.io/se-tsis-autobiography/
 
 2. Public Repository & Release Tag
    Repository: https://github.com/Sdnaa2/se-tsis-autobiography
@@ -33,9 +33,9 @@ Instructor: Jomart Aldamuratov
      advisory adapter rather than a live cloud LLM API so zero API keys are exposed in browser JS.
    - UI preferences (selected language and Light/Dark theme) are stored locally in browser
      localStorage and do not sync across devices.
-   - GitHub Pages serves the SPA at /se-tsis-autobiography/; for InfinityFree htdocs/ deployment,
-     run `npm run build:infinityfree` (already built in dist-infinityfree/) for relative ./assets/
-     and Apache .htaccess (UTF-8 + HTTPS).
+   - Deployed on both InfinityFree (`24b031047.freedev.app`, uploaded to `/htdocs` with relative
+     `./assets/` paths, UTF-8 `.htaccess`, and automatic system-wide SSL) and GitHub Pages
+     (`/se-tsis-autobiography/`).
    - Real peer usability test completed Dec 1, 2026 (Peer Tester A., anonymized); visual polish
      defect PD-01 closed in commit 2c072b3 and verified in live Chromium (0 console errors, 0 404s,
      0 horizontal overflow at 390x844 mobile viewport).

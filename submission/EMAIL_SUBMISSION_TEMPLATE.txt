@@ -22,7 +22,7 @@ Hello,
 Please find attached my completed Software Engineering TSIS #01 submission package ("Vibe-Coded Personal Website") for Kalenuly Bekzat (24B031047).
 
 1. Live Public HTTPS Website (04_Demo.txt)
-- InfinityFree HTTPS URL: [PASTE YOUR https://24B031047.freedev.app/ URL AFTER UPLOAD]
+- InfinityFree HTTPS URL: https://24b031047.freedev.app/
 - GitHub Pages HTTPS Mirror: https://sdnaa2.github.io/se-tsis-autobiography/
 - Supported Languages: Kazakh (ҚАЗ), Russian (РУС), English (ENG), and Japanese (日本語)
 - Architecture: 4 navigable pages (Home, Journey, Portfolio, Q&A & Privacy) with desktop & mobile responsiveness and Light/Dark theme persistence.
