@@ -2,6 +2,7 @@
 EXACT GMAIL SUBMISSION TEMPLATE — PROF. ALDAMURATOV (SLIDES 51–54)
 =======================================================================
 
+FROM:    [YOUR OFFICIAL @kbtu.kz STUDENT EMAIL ACCOUNT — MUST SEND FROM KBTU MAIL!]
 TO:      kibo.kz.contact.01@gmail.com
 CC:      [LEAVE COMPLETELY EMPTY — DO NOT CC z.aldamuratov@kbtu.kz!]
 SUBJECT: Software Engineering - TSIS #01 - Kalenuly Bekzat
