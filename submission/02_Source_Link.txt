@@ -9,7 +9,7 @@ Task:       TSIS #01 — Vibe-Coded Personal Website (4-Page, 4-Language Release
 1. Public Git Repository (Complete Source Code)
    https://github.com/Sdnaa2/se-tsis-autobiography
    Branch:       main
-   Release Tags: v1.0.0-release -> v1.1.0-audited -> v2.0.0-stage-a -> v2.1.0-polished
+   Release Tags: v1.0.0-release -> v1.1.0-audited -> v2.0.0-stage-a -> v2.1.0-polished -> v2.1.1-final
 
 2. Vibe Coding Platform & AI Tooling Used
    - Platform: Google Antigravity IDE

@@ -5,13 +5,14 @@ Student:    Kalenuly Bekzat (24B031047)
 Course:     Software Engineering (CSCI 202609), Fall 2026 — KBTU
 Instructor: Jomart Aldamuratov
 
-1. Public HTTPS URL(s)
+1. Public HTTPS URL(s) — Both Live & Verified in Chromium (Dec 3, 2026)
    Primary (InfinityFree):  https://24b031047.freedev.app/
    Mirror (GitHub Pages):   https://sdnaa2.github.io/se-tsis-autobiography/
 
-2. Public Repository & Release Tag
-   Repository: https://github.com/Sdnaa2/se-tsis-autobiography
-   Tag:        v2.1.0-polished (verified live HTTPS deployment via GitHub Actions CI + Deploy)
+2. Public Repository, Release Tag & Commit Identifier
+   Repository:          https://github.com/Sdnaa2/se-tsis-autobiography
+   Application Commit:  2c072b3 (deployed to both InfinityFree /htdocs & GitHub Pages)
+   Submission Tag:      v2.1.1-final (final verified docs & submission package on branch main)
 
 3. Test Credentials
    No login required — static public zero-PII website (omits cosmetic login screens per Slide 11).
@@ -29,13 +30,14 @@ Instructor: Jomart Aldamuratov
    - Japanese (日本語 / ja — 4th bonus language)
 
 6. Known Limitations & Hosting Notes
+   - InfinityFree Free Hosting Behavior: On a visitor's first visit to `24b031047.freedev.app`,
+     InfinityFree runs its standard lightweight JS cookie check (`/aes.js`) and appends `?i=1`
+     once before serving `index.html` over automatic system-wide HTTPS. All 20/20 asset requests
+     return HTTP 200 with 0 console errors; GitHub Pages serves the identical build without `?i=1`.
    - The "Ask About Bekzat" Q&A widget uses deterministic Unicode/CJK retrieval + a bounded mock
      advisory adapter rather than a live cloud LLM API so zero API keys are exposed in browser JS.
    - UI preferences (selected language and Light/Dark theme) are stored locally in browser
      localStorage and do not sync across devices.
-   - Deployed on both InfinityFree (`24b031047.freedev.app`, uploaded to `/htdocs` with relative
-     `./assets/` paths, UTF-8 `.htaccess`, and automatic system-wide SSL) and GitHub Pages
-     (`/se-tsis-autobiography/`).
    - Real peer usability test completed Dec 1, 2026 (Peer Tester A., anonymized); visual polish
-     defect PD-01 closed in commit 2c072b3 and verified in live Chromium (0 console errors, 0 404s,
-     0 horizontal overflow at 390x844 mobile viewport).
+     defect PD-01 closed in commit 2c072b3 and re-verified on BOTH live HTTPS URLs in Chromium
+     (0 console errors, 0 failed requests, 0 horizontal overflow at 390x844 mobile viewport).
